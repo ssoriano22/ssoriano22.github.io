@@ -5,7 +5,7 @@ date: 2026-11-11
 categories: [Quarto, R, MEDS, Geospatial, Aquaculture, Marine, Ocean]
 bibliography: references.bib
 citation:
-  url: https://ssoriano22.github.io/posts/2026-12-02-aquaculture/
+  url: https://ssoriano22.github.io/posts/2026-12-02-codcollapse/
 image: ../../images/codswim.png
 draft: false
 ---
