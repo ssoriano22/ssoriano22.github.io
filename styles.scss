@@ -34,3 +34,17 @@ h1, h2 {
   letter-spacing: 1px;
   font-weight: 600; // Google fonts tells you which weights your chosen font family allows for!
 }
+
+.about-image {
+  object-position: top !important;
+}
+
+/* Table captions: left-aligned and darker text */
+.quarto-float-tbl figcaption,
+.quarto-figure-center > figcaption,
+table caption {
+  text-align: left !important;
+  color: $body-color !important;
+  font-weight: 400 !important;
+  font-size: 1rem !important;
+}

@@ -1,6 +1,6 @@
 ---
-title: "Prioritizing Sustainable Protein Sources with Marine Aquaculture"
-description: "EDS223 HW3"
+title: "Bivalve Bonanza"
+description: "Prioritizing Sustainable Protein Sources with Marine Aquaculture"
 date: 12-02-2026
 categories: [Quarto, R, MEDS, Geospatial, Aquaculture, Marine, Ocean]
 bibliography: references.bib
@@ -10,11 +10,30 @@ image: ../../images/oyster_aquaculture.png
 draft: false
 ---
 
+One of the most prevalent issues today effecting global communities is hunger. Current and historical land-based means of growing crops and livestock have proved to be insufficient to meet the global demand - either due to land constraints (actual or sociopolitical) or environmental restrictions stemming from concerns about animal or fertilizer pollution [@hall2011blue]. Recent studies have not only included investigation into how to reduce these environmental effects, but have also been exploring potential alternative means of food production.
+
+Aquaculture - the farming of fish and other marine organisms (algae, bivalves, etc.) - shows great potential as a expandable source of both global food and socioeconomic benefits. One research group investigating this potential calculated that only 0.015% of available global ocean area was needed to meet the current global demand for seafood [@gentry2017aqua]. At least partially due to this apparent near-miraculous combination of high food yield low area impact, in recent years aquaculture practices have been growing rapidly, with resulting primary food production estimated at $243.5 billion USD globally [@theuerkauf2019spatial]. Many communities participating in this aquaculture boom are finding that certain types of aquaculture are proving to have additional benefits beyond food production. Bivalve farming - growing and harvesting organisms like oysters and scallops - has additional community benefits beyond food production and economy boosts. These organisms are naturally key elements in nutrient remediation, working to cycle significant quanitities of marine nitrogen and phosphorous [@vanDerSchatteOlivier2020bivalve]. Therefore, bivalve farms have been noted to not only provide food and economic support, but also help aid in ocean ecosystem maintenance and restoration. Furthermore, in addition to meat products and environmental regulation, some farmed bivalves produce useable byproducts like shell and pearl that can be used for a variety of agricultural, socioeconomic, and cultural purposes [@vanDerSchatteOlivier2020bivalve].
+
+Obviously, bivalve aquaculture farms have enormous potential - but only if established and managed properly. How do we determine the "best" locations for bivalve aquaculture?
+
+This question has been a main focus for fisheries science in the last several years, as many factors need to be considered when making this judgement. One study comprehensively incorporated environmental, socioeconomic, and human health concerns to establish high opportunity marine ecoregions (HOMEs) throughout Europe, North and South America, Asia, and Oceania based on determined Restorative Aquaculture Opportunity Index (RAOI) scores [@theuerkauf2019spatial]. Essentially, this index indicated areas where bivalve or seaweed aquaculture would have the best environmental and socioeconomic impact, and the lowest negative human health impact. Knowing where to focus government and international organization efforts to advocate for and construct new aquaculture farms is vital to being able to develop successful aquaculture industries that not only give back to their communities both socioeconomically and culturally, but also help maintain native marine ecosystems.
+
+Having grown up on the US west coast, I was curious about the potential for aquaculture expansion along my native coastline. So, I decided to choose two bivalves I could find habitat information on - oysters and Icelandic scallops - and determine the best US west coast Exclusive Economic Zones (EEZs) for aquaculture cultivation of each species. Given that the scope of this project is limited to the US, the two factors used here to determine "best fit" for each species are ecosystem-related: ideal sea surface temperature (SST) and ideal depth.
+
+![Oysters & Scallops](../../images/fig1.png)
+Figure 1: Pictures of oyster (top) and scallop (bottom) aquaculture [@bostwick2023cages; @umaine2025scallop].
+
+The below project analysis was completed in R - the following sections contain the code used to clean and process the data used here to determine and map the best US west coast EEZs for potential oyster and Icelandic scallop aquaculture development [@flanders2026regions; @gebco2022bath; @noaa2018sst; @palomares2026scallopdata].
+
 # Setup
+
+## Package Loading
 
 ```{r}
 #| messages: false
 #| warnings: false
+#| output: false
+#| code-fold: true
 
 # Load packages
 library(tidyverse)
@@ -23,9 +42,6 @@ library(sf)
 library(tmap)
 library(terra)
 library(knitr)
-#library(ggpubr)
-
-# Blog Picture link: https://oysterencyclopedia.com/oyster-aquaculture-techniques/
 
 # Set warnings to display as they occur
 options(warn = 1)
@@ -34,7 +50,13 @@ options(warn = 1)
 set_theme(theme_bw())
 ```
 
+## Function Setup
+
 ```{r}
+#| messages: false
+#| warnings: false
+#| code-fold: true
+
 #' FUNCTION - aquaculture_eez_eval()
 #' 
 #' This function generates a map and table showing the US West Coast Exclusive Economic
@@ -86,17 +108,12 @@ aquaculture_eez_eval <- function(species, min_sst, max_sst, min_depth, max_depth
     # Confirm rasterization of eez matches habitat_class raster
     # Warning - confirm eez_raster and SST raster match before proceeding
     # Note: compare crs, resolution, and extent
-    print("Checking that rasters match in CRS, resolution, and extent...")
     if (same.crs(habitat_class,eez_raster)){
         # CRS match - true
-        print("CRS do match!")
         if (all(res(habitat_class) == res(eez_raster))){
             # Resolution match - true
-            print("Resolutions do match!")
             if (ext(habitat_class) == ext(eez_raster)) {
-                # Extent match - true
-                print("Extents do match!")
-                print("Success - rasters match in all required characteristics.")
+                # Extent match - true - all true!
             } else {
                 # Extent match - false
                 stop("Extents do NOT match!")
@@ -193,9 +210,14 @@ aquaculture_eez_eval <- function(species, min_sst, max_sst, min_depth, max_depth
 }
 ```
 
-# Prepare data
+## Data Loading & Processing
 
 ```{r}
+#| warning: false
+#| message: false
+#| output: false
+#| code-fold: true
+
 # LOAD DATA
 
 # Load west coast EEZ vector file
@@ -223,9 +245,7 @@ cat("Extent:    "); print(ext(sst_stack))
 cat("=== Bathymetry (m) ===\n")
 cat("Resolution:", res(bath), "\n")
 cat("Extent:    "); print(ext(bath))
-```
 
-```{r}
 # Warning - CRS - confirm all three crs match, otherwise stop
 if (same.crs(eez,bath) & same.crs(sst_stack, eez)){
     # All three CRS match - true
@@ -234,18 +254,11 @@ if (same.crs(eez,bath) & same.crs(sst_stack, eez)){
     # CRS match - false
     stop("CRS do NOT match!")
 }
-```
 
-
-```{r}
 # All CRS match, but EPSG code is missing from sst_stack WKT.
 # Assign ESPG:4326 code to sst_stack WKT to avoid errors
 crs(sst_stack) <- "EPSG:4326"
-```
 
-# Process data
-
-```{r}
 # Create raster with 1-layer of mean SST degC from 5-layer raster
 sst_mean <- app(sst_stack, fun = "mean", na.rm = TRUE)
 names(sst_mean) <- "Mean_SST"
@@ -253,9 +266,7 @@ names(sst_mean) <- "Mean_SST"
 # Check input and output raster layers to confirm
 cat("Original SST stacked raster has:",nlyr(sst_stack),"layers","\n")
 cat("New SST Mean raster has:",nlyr(sst_mean),"layer","\n")
-```
 
-```{r}
 # Check units of SST_mean raster
 cat("Original range of Mean SST (K) raster:",minmax(sst_mean))
 
@@ -264,20 +275,14 @@ sst_mean_C <- sst_mean - 273.15
 
 # Confirm units of SST_mean_C raster
 cat("Transformed range of Mean SST (degC) raster:",minmax(sst_mean_C))
-```
 
-```{r}
 # Crop the bath raster to the extent of the sst_mean_C raster
 # Note: CRS must match
 bath_crop <- crop(bath, sst_mean_C)
-```
 
-```{r}
 # Resample bath raster to match sst_mean_C resolution using bilinear approach
 bath_resampled <- resample(bath_crop, sst_mean_C, method = "bilinear")
-```
 
-```{r}
 # Warning - confirm bathymetry and SST raster match before proceeding
 # Note: compare crs, resolution, and extent
 print("Checking that rasters match in CRS, resolution, and extent...")
@@ -303,9 +308,7 @@ if (same.crs(bath_resampled,sst_mean_C)){
     # CRS match - false
     stop("CRS do NOT match!")
 }
-```
 
-```{r}
 # Stack sst_mean_C and bath_resampled rasters
 ocean_raster <- c(sst_mean_C,bath_resampled)
 # Confirm stack
@@ -313,12 +316,14 @@ cat("New ocean_raster has",nlyr(ocean_raster),"layers.\n")
 cat("Layers are:",names(ocean_raster)[nlyr(ocean_raster)-1],",",names(ocean_raster)[nlyr(ocean_raster)])
 ```
 
-# Determine Most Suitable US West Coast EEZs for Marine Aquaculture
+# US West Coast EEZ Evaluation:
 
 ## Species: Oysters
 
 ```{r}
 #| warning: false
+#| messages: false
+#| code-fold: true
 #| fig-width: 11
 #| fig-height: 9
 
@@ -327,10 +332,13 @@ oyster_results <- aquaculture_eez_eval("Oysters", 11, 30, -70, 0)
 # Display map
 oyster_results[[1]]
 ```
-Figure 1: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for oysters marine aquaculture. Suitable area for oysters aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.
+Figure 2: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for oysters marine aquaculture. Suitable area for oysters aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.
 
 ```{r}
-#| tbl-cap: "Total suitable area (km^2^) for oysters marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for oysters marine aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m."
+#| messages: false
+#| warnings: false
+#| code-fold: true
+#| tbl-cap: "Table 1: Total suitable area (km^2^) for oysters marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for oysters marine aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m."
 
     # Make table for this species using kable
     knitr::kable(oyster_results[[2]],
@@ -341,7 +349,9 @@ Figure 1: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by am
 ## Species: Iceland scallop
 
 ```{r}
-#| warning: false
+#| messages: false
+#| warnings: false
+#| code-fold: true
 #| fig-width: 11
 #| fig-height: 9
 
@@ -351,10 +361,13 @@ scallop_results <- aquaculture_eez_eval("Iceland Scallop", 0, 15, -250, -4)
 # Display map
 scallop_results[[1]]
 ```
-Figure 2: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for Iceland scallop (_Chlamys islandica_) marine aquaculture. Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degree C, and the depth requirement of 4 to 250 m.
+Figure 3: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for Iceland scallop (_Chlamys islandica_) marine aquaculture. Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degree C, and the depth requirement of 4 to 250 m.
 
 ```{r}
-#| tbl-cap: "Total suitable area (km^2^) for Iceland scallop marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m."
+#| messages: false
+#| warnings: false
+#| code-fold: true
+#| tbl-cap: "Table 2: Total suitable area (km^2^) for Iceland scallop marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m."
 
     # Make table for this species using kable
     knitr::kable(scallop_results[[2]],
@@ -362,7 +375,7 @@ Figure 2: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by am
         col.names = c("EEZ Region", "Region Key", "Total Suitable Habitat (km^2)"))
 ```
 
-# Reflection
+# Conclusion
 
 In this analysis, the US West Coast Exclusive Economic Zones (EEZs) were assessed to determine the most suitable EEZs for expanding marine aquaculture. "Suitability" of an EEZ for marine aquaculture of a species was determined by calculating the total amount of area (km^2^) in that EEZ that met the temperature and depth requirements for that species. Two potential marine aquaculture species were explored: oysters, with a temperature range of 11 to 30 degC and a depth range of 0 to 70 m, and Iceland scallops, with a temperature range of "?" to 15 degrees and a depth range of 4 to 250 m (Palomares, et al.). The "?" lower end of the scallop temperature range was assumed to be 0 for the purposes of this analysis.
 
@@ -379,7 +392,3 @@ GEBCO Compilation Group. (2022). GEBCO_2022 Grid [Data set]. British Oceanograph
 NOAA Coral Reef Watch. (2018). Daily global 5km satellite sea surface temperature anomaly (Version 3.1). U.S. Department of Commerce, National Oceanic and Atmospheric Administration. https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php.
 
 Palomares, M. L. D., & Pauly, D. (Eds.). (n.d.). Country species summary: Chlamys islandica in United States. SeaLifeBase. Retrieved November 5, 2026, from https://www.sealifebase.ca/country/CountrySpeciesSummary.php?c_code=840&id=47720.
-
-# References
-
-[EDS223](https://eds-223-geospatial.github.io/) - [UCSB MEDS 2027](https://bren.ucsb.edu/masters-programs/master-environmental-data-science)

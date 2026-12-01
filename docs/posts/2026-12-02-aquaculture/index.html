@@ -8,9 +8,9 @@
 
 <meta name="author" content="Sophia Soriano">
 <meta name="dcterms.date" content="2026-12-02">
-<meta name="description" content="EDS223 HW3">
+<meta name="description" content="Prioritizing Sustainable Protein Sources with Marine Aquaculture">
 
-<title>Prioritizing Sustainable Protein Sources with Marine Aquaculture – Sophia Soriano</title>
+<title>Bivalve Bonanza – Sophia Soriano</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -64,7 +64,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -83,7 +102,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-68dbf6f114ee3dd318649527e778c29e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a0f2715d4086dd7d7c27268f5ab9d783.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -161,10 +180,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-page-left">
-      <h1 class="title">Prioritizing Sustainable Protein Sources with Marine Aquaculture</h1>
+      <h1 class="title">Bivalve Bonanza</h1>
                   <div>
         <div class="description">
-          EDS223 HW3
+          Prioritizing Sustainable Protein Sources with Marine Aquaculture
         </div>
       </div>
                           <div class="quarto-categories">
@@ -217,17 +236,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup">Setup</a></li>
-  <li><a href="#prepare-data" id="toc-prepare-data" class="nav-link" data-scroll-target="#prepare-data">Prepare data</a></li>
-  <li><a href="#process-data" id="toc-process-data" class="nav-link" data-scroll-target="#process-data">Process data</a></li>
-  <li><a href="#determine-most-suitable-us-west-coast-eezs-for-marine-aquaculture" id="toc-determine-most-suitable-us-west-coast-eezs-for-marine-aquaculture" class="nav-link" data-scroll-target="#determine-most-suitable-us-west-coast-eezs-for-marine-aquaculture">Determine Most Suitable US West Coast EEZs for Marine Aquaculture</a>
+  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup">Setup</a>
+  <ul class="collapse">
+  <li><a href="#package-loading" id="toc-package-loading" class="nav-link" data-scroll-target="#package-loading">Package Loading</a></li>
+  <li><a href="#function-setup" id="toc-function-setup" class="nav-link" data-scroll-target="#function-setup">Function Setup</a></li>
+  <li><a href="#data-loading-processing" id="toc-data-loading-processing" class="nav-link" data-scroll-target="#data-loading-processing">Data Loading &amp; Processing</a></li>
+  </ul></li>
+  <li><a href="#us-west-coast-eez-evaluation" id="toc-us-west-coast-eez-evaluation" class="nav-link" data-scroll-target="#us-west-coast-eez-evaluation">US West Coast EEZ Evaluation:</a>
   <ul class="collapse">
   <li><a href="#species-oysters" id="toc-species-oysters" class="nav-link" data-scroll-target="#species-oysters">Species: Oysters</a></li>
   <li><a href="#species-iceland-scallop" id="toc-species-iceland-scallop" class="nav-link" data-scroll-target="#species-iceland-scallop">Species: Iceland scallop</a></li>
   </ul></li>
-  <li><a href="#reflection" id="toc-reflection" class="nav-link" data-scroll-target="#reflection">Reflection</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -238,431 +259,332 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+<p>One of the most prevalent issues today effecting global communities is hunger. Current and historical land-based means of growing crops and livestock have proved to be insufficient to meet the global demand - either due to land constraints (actual or sociopolitical) or environmental restrictions stemming from concerns about animal or fertilizer pollution <span class="citation" data-cites="hall2011blue">(<a href="#ref-hall2011blue" role="doc-biblioref">Hall et al. 2011</a>)</span>. Recent studies have not only included investigation into how to reduce these environmental effects, but have also been exploring potential alternative means of food production.</p>
+<p>Aquaculture - the farming of fish and other marine organisms (algae, bivalves, etc.) - shows great potential as a expandable source of both global food and socioeconomic benefits. One research group investigating this potential calculated that only 0.015% of available global ocean area was needed to meet the current global demand for seafood <span class="citation" data-cites="gentry2017aqua">(<a href="#ref-gentry2017aqua" role="doc-biblioref">Gentry et al. 2017</a>)</span>. At least partially due to this apparent near-miraculous combination of high food yield low area impact, in recent years aquaculture practices have been growing rapidly, with resulting primary food production estimated at $243.5 billion USD globally <span class="citation" data-cites="theuerkauf2019spatial">(<a href="#ref-theuerkauf2019spatial" role="doc-biblioref">Theuerkauf et al. 2019</a>)</span>. Many communities participating in this aquaculture boom are finding that certain types of aquaculture are proving to have additional benefits beyond food production. Bivalve farming - growing and harvesting organisms like oysters and scallops - has additional community benefits beyond food production and economy boosts. These organisms are naturally key elements in nutrient remediation, working to cycle significant quanitities of marine nitrogen and phosphorous <span class="citation" data-cites="vanDerSchatteOlivier2020bivalve">(<a href="#ref-vanDerSchatteOlivier2020bivalve" role="doc-biblioref">Schatte Olivier et al. 2020</a>)</span>. Therefore, bivalve farms have been noted to not only provide food and economic support, but also help aid in ocean ecosystem maintenance and restoration. Furthermore, in addition to meat products and environmental regulation, some farmed bivalves produce useable byproducts like shell and pearl that can be used for a variety of agricultural, socioeconomic, and cultural purposes <span class="citation" data-cites="vanDerSchatteOlivier2020bivalve">(<a href="#ref-vanDerSchatteOlivier2020bivalve" role="doc-biblioref">Schatte Olivier et al. 2020</a>)</span>.</p>
+<p>Obviously, bivalve aquaculture farms have enormous potential - but only if established and managed properly. How do we determine the “best” locations for bivalve aquaculture?</p>
+<p>This question has been a main focus for fisheries science in the last several years, as many factors need to be considered when making this judgement. One study comprehensively incorporated environmental, socioeconomic, and human health concerns to establish high opportunity marine ecoregions (HOMEs) throughout Europe, North and South America, Asia, and Oceania based on determined Restorative Aquaculture Opportunity Index (RAOI) scores <span class="citation" data-cites="theuerkauf2019spatial">(<a href="#ref-theuerkauf2019spatial" role="doc-biblioref">Theuerkauf et al. 2019</a>)</span>. Essentially, this index indicated areas where bivalve or seaweed aquaculture would have the best environmental and socioeconomic impact, and the lowest negative human health impact. Knowing where to focus government and international organization efforts to advocate for and construct new aquaculture farms is vital to being able to develop successful aquaculture industries that not only give back to their communities both socioeconomically and culturally, but also help maintain native marine ecosystems.</p>
+<p>Having grown up on the US west coast, I was curious about the potential for aquaculture expansion along my native coastline. So, I decided to choose two bivalves I could find habitat information on - oysters and Icelandic scallops - and determine the best US west coast Exclusive Economic Zones (EEZs) for aquaculture cultivation of each species. Given that the scope of this project is limited to the US, the two factors used here to determine “best fit” for each species are ecosystem-related: ideal sea surface temperature (SST) and ideal depth.</p>
+<p><img src="../../images/fig1.png" class="img-fluid" alt="Oysters &amp; Scallops"> Figure 1: Pictures of oyster (top) and scallop (bottom) aquaculture <span class="citation" data-cites="bostwick2023cages umaine2025scallop">(<a href="#ref-bostwick2023cages" role="doc-biblioref">Bostwick 2023</a>; <a href="#ref-umaine2025scallop" role="doc-biblioref">University of Maine 2025</a>)</span>.</p>
+<p>The below project analysis was completed in R - the following sections contain the code used to clean and process the data used here to determine and map the best US west coast EEZs for potential oyster and Icelandic scallop aquaculture development <span class="citation" data-cites="flanders2026regions gebco2022bath noaa2018sst palomares2026scallopdata">(<a href="#ref-flanders2026regions" role="doc-biblioref">Flanders Marine Institute 2026</a>; <a href="#ref-gebco2022bath" role="doc-biblioref">GEBCO Compilation Group 2022</a>; <a href="#ref-noaa2018sst" role="doc-biblioref">NOAA Coral Reef Watch 2018</a>; <a href="#ref-palomares2026scallopdata" role="doc-biblioref">Palomares and Pauly, n.d.</a>)</span>.</p>
 <section id="setup" class="level1">
 <h1>Setup</h1>
+<section id="package-loading" class="level2">
+<h2 class="anchored" data-anchor-id="package-loading">Package Loading</h2>
 <div class="cell" data-messages="false" data-warnings="false">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load packages</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
-✔ dplyr     1.2.1     ✔ readr     2.2.0
-✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
-✔ lubridate 1.9.5     ✔ tidyr     1.3.2
-✔ purrr     1.2.2     
-── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
-✖ dplyr::filter() masks stats::filter()
-✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>here() starts at /Users/smsoriano/Documents/Documents - Nawiliwili/UCSB_MEDS/ssoriano22.github.io</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Registered S3 method overwritten by 'stars':
-  method                  from
-  st_interpolate_aw.stars sf  </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>terra 1.9.50
-
-Attaching package: 'terra'
-
-The following object is masked from 'package:tidyr':
-
-    extract</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>
-Attaching package: 'knitr'
-
-The following object is masked from 'package:terra':
-
-    spin</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(ggpubr)</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Blog Picture link: https://oysterencyclopedia.com/oyster-aquaculture-techniques/</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Set warnings to display as they occur</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">warn =</span> <span class="dv">1</span>)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Set ggplot theme</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">set_theme</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' FUNCTION - aquaculture_eez_eval()</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' This function generates a map and table showing the US West Coast Exclusive Economic</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#' Zones (EEZ) colored and ordered, respectively, by the amount of area "suitable" for </span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">#' marine aquaculture in each zone (km^2) for a single species. "Suitability" is defined </span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">#' by Sea Surface Temperature (SST) (degC) and water depth (m).</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param species (Character) Species name</span></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param min_sst (Numeric) Minimum suitable SST for species (degC)</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param max_sst (Numeric) Maximum suitable SST for species (degC)</span></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param min_depth (Numeric) Minimum suitable depth for species (m). Should be &lt;=0.</span></span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param max_depth (Numeric) Maximum suitable depth for species (m). Should be &lt;=0.</span></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co">#' @return A results list with a tmap map object and priority summary table</span></span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="co">#' @examples</span></span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="co">#' aquaculture_eez_eval("Oysters", 11, 30, -70, 0)</span></span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>aquaculture_eez_eval <span class="ot">&lt;-</span> <span class="cf">function</span>(species, min_sst, max_sst, min_depth, max_depth) {</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. IDENTIFY SUITABLE LOCATIONS</span></span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set matrix for classify categories - tempC</span></span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    rcl_matrix_tempC <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>                        min_sst, max_sst, <span class="dv">1</span></span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>                        ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Reclassify tempC layer using tempC-defined suitability matrix </span></span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    oyster_tempC_zones <span class="ot">&lt;-</span> <span class="fu">classify</span>(ocean_raster[[<span class="dv">1</span>]], <span class="at">rcl =</span> rcl_matrix_tempC, <span class="at">others =</span> <span class="dv">0</span>)</span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set matrix for classify categories - depthm</span></span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>    rcl_matrix_depthm <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>                        min_depth, max_depth, <span class="dv">1</span></span>
-<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>                        ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Reclassify depthm layer using depthm-defined suitability matrix</span></span>
-<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>    oyster_depthm_zones <span class="ot">&lt;-</span> <span class="fu">classify</span>(ocean_raster[[<span class="dv">2</span>]], <span class="at">rcl =</span> rcl_matrix_depthm, <span class="at">others =</span> <span class="dv">0</span>)</span>
-<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Multiply layers to classify by both tempC and depthm</span></span>
-<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: Only 1*1 cells will stay 1</span></span>
-<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>    habitat_class <span class="ot">&lt;-</span> oyster_tempC_zones <span class="sc">*</span> oyster_depthm_zones</span>
-<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Rename label</span></span>
-<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">names</span>(habitat_class) <span class="ot">&lt;-</span> <span class="st">"Suitable_Habitat"</span></span>
-<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. DETERMINE MOST SUITABLE EEZ</span></span>
-<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Turn eez vector data into raster</span></span>
-<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>    eez_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez, habitat_class, <span class="at">field =</span> <span class="st">"rgn"</span>)</span>
-<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Confirm rasterization of eez matches habitat_class raster</span></span>
-<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Warning - confirm eez_raster and SST raster match before proceeding</span></span>
-<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: compare crs, resolution, and extent</span></span>
-<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="st">"Checking that rasters match in CRS, resolution, and extent..."</span>)</span>
-<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">same.crs</span>(habitat_class,eez_raster)){</span>
-<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>        <span class="co"># CRS match - true</span></span>
-<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a>        <span class="fu">print</span>(<span class="st">"CRS do match!"</span>)</span>
-<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="fu">all</span>(<span class="fu">res</span>(habitat_class) <span class="sc">==</span> <span class="fu">res</span>(eez_raster))){</span>
-<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Resolution match - true</span></span>
-<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a>            <span class="fu">print</span>(<span class="st">"Resolutions do match!"</span>)</span>
-<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (<span class="fu">ext</span>(habitat_class) <span class="sc">==</span> <span class="fu">ext</span>(eez_raster)) {</span>
-<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Extent match - true</span></span>
-<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a>                <span class="fu">print</span>(<span class="st">"Extents do match!"</span>)</span>
-<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a>                <span class="fu">print</span>(<span class="st">"Success - rasters match in all required characteristics."</span>)</span>
-<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a>            } <span class="cf">else</span> {</span>
-<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Extent match - false</span></span>
-<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a>                <span class="fu">stop</span>(<span class="st">"Extents do NOT match!"</span>)</span>
-<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a>            }</span>
-<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
-<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Resolution match - false</span></span>
-<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a>            <span class="fu">stop</span>(<span class="st">"Resolutions do NOT match!"</span>)</span>
-<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
-<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a>        <span class="co"># CRS match - false</span></span>
-<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a>        <span class="fu">stop</span>(<span class="st">"CRS do NOT match!"</span>)</span>
-<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Grid cell area needs to be determined since crs is EPSG:4326 (units = deg, not km)</span></span>
-<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: m^2 is default unit for cellSize()</span></span>
-<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a>    habclass_cellarea <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(habitat_class, <span class="at">unit =</span> <span class="st">"km"</span>)</span>
-<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-80"><a href="#cb14-80" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Multiply each cell in habitat_class by the cellSize areas</span></span>
-<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: Because unsuitable = 0, unsuitable cells area will = 0</span></span>
-<span id="cb14-82"><a href="#cb14-82" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: Only suitable cells (1) will keep the size value (km^2)</span></span>
-<span id="cb14-83"><a href="#cb14-83" aria-hidden="true" tabindex="-1"></a>    habitat_class_area <span class="ot">&lt;-</span> habitat_class <span class="sc">*</span> habclass_cellarea</span>
-<span id="cb14-84"><a href="#cb14-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Rename to add units</span></span>
-<span id="cb14-86"><a href="#cb14-86" aria-hidden="true" tabindex="-1"></a>    <span class="fu">names</span>(habitat_class_area) <span class="ot">&lt;-</span> <span class="st">"Suitable_Habitat_km2"</span></span>
-<span id="cb14-87"><a href="#cb14-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-88"><a href="#cb14-88" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate sum of suitable area in each EEZ using zonal operation</span></span>
-<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a>    <span class="co"># habitat_class_area = raster where every suitable pixel represents size in km^2</span></span>
-<span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a>    <span class="co"># eez_raster = raster version of EEZ vector (EEZ regions)</span></span>
-<span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a>    eez_priority <span class="ot">&lt;-</span> <span class="fu">zonal</span>(habitat_class_area, eez_raster, <span class="at">fun =</span> <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-92"><a href="#cb14-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Sort eez regions by descending area</span></span>
-<span id="cb14-94"><a href="#cb14-94" aria-hidden="true" tabindex="-1"></a>    eez_priority <span class="ot">&lt;-</span> eez_priority <span class="sc">|&gt;</span> </span>
-<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a>        <span class="fu">arrange</span>(<span class="fu">desc</span>(Suitable_Habitat_km2))</span>
-<span id="cb14-96"><a href="#cb14-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. GENERATE FIGURE</span></span>
-<span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set color palette</span></span>
-<span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a>    color_palette <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#d9d9d9"</span>, <span class="st">"#0077b6"</span>)</span>
-<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add back EEZ polygon geometries for plotting</span></span>
-<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a>    eez_mapv <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
-<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a>        <span class="fu">left_join</span>(eez_priority, <span class="at">by =</span> <span class="st">"rgn"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Sort by desc. suitable area</span></span>
-<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a>        <span class="fu">arrange</span>(<span class="fu">desc</span>(Suitable_Habitat_km2))</span>
-<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create EEZ region map colored by amount of suitable area</span></span>
-<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add basemap</span></span>
-<span id="cb14-110"><a href="#cb14-110" aria-hidden="true" tabindex="-1"></a>    map1 <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="at">server =</span> <span class="st">"Esri.WorldTopoMap"</span>) <span class="sc">+</span></span>
-<span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add EEZ polygons</span></span>
-<span id="cb14-112"><a href="#cb14-112" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(eez_mapv) <span class="sc">+</span></span>
-<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"Suitable_Habitat_km2"</span>,</span>
-<span id="cb14-114"><a href="#cb14-114" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill_alpha =</span> <span class="fl">0.6</span>, <span class="co"># Transparency</span></span>
-<span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a>                <span class="at">col =</span> <span class="st">"#36454F"</span>, <span class="co"># Border color</span></span>
-<span id="cb14-116"><a href="#cb14-116" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Define color palette for 'aquaculture suitability' fill</span></span>
-<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values =</span> color_palette),</span>
-<span id="cb14-118"><a href="#cb14-118" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Re-label fill legend and adjust position</span></span>
-<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Suitable Area (km^2)"</span>,</span>
-<span id="cb14-120"><a href="#cb14-120" aria-hidden="true" tabindex="-1"></a>                                        <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"right"</span>,<span class="st">"center"</span>))) <span class="sc">+</span></span>
-<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add region key as text inside each EEZ polygon</span></span>
-<span id="cb14-122"><a href="#cb14-122" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_text</span>(<span class="at">text =</span> <span class="st">"rgn_key"</span>,</span>
-<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a>            <span class="at">size =</span> <span class="fl">0.8</span>,</span>
-<span id="cb14-124"><a href="#cb14-124" aria-hidden="true" tabindex="-1"></a>            <span class="at">col =</span> <span class="st">"#36454F"</span>) <span class="sc">+</span></span>
-<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add compass and scalebar</span></span>
-<span id="cb14-126"><a href="#cb14-126" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>,<span class="st">"bottom"</span>)) <span class="sc">+</span></span>
-<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>,<span class="st">"bottom"</span>)) <span class="sc">+</span></span>
-<span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Adjust pdf figure sizing - turn off autoscale</span></span>
-<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_options</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb14-130"><a href="#cb14-130" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add figure title</span></span>
-<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="fu">paste</span>(<span class="st">"US West Coast EEZs:</span><span class="sc">\n</span><span class="st">Most Suitable Area for"</span>,</span>
-<span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a>                    species,<span class="st">"Aquaculture"</span>),</span>
-<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a>                <span class="at">size =</span> <span class="fl">1.8</span>,</span>
-<span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a>                <span class="at">frame =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Adjust legend text, fonts, and margins</span></span>
-<span id="cb14-136"><a href="#cb14-136" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_layout</span>(</span>
-<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Specify legend title size</span></span>
-<span id="cb14-138"><a href="#cb14-138" aria-hidden="true" tabindex="-1"></a>            <span class="at">legend.title.size =</span> <span class="fl">1.0</span>,</span>
-<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Specify legend text size</span></span>
-<span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a>            <span class="at">legend.text.size =</span> <span class="fl">0.8</span>,</span>
-<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Set font family</span></span>
-<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a>            <span class="at">text.fontfamily =</span> <span class="st">"sans"</span>,</span>
-<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Set inner margins to give scalebar room</span></span>
-<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a>            <span class="at">inner.margins =</span> <span class="fu">c</span>(<span class="fl">0.1</span>,<span class="fl">0.1</span>,<span class="fl">0.05</span>,<span class="fl">0.05</span>)</span>
-<span id="cb14-145"><a href="#cb14-145" aria-hidden="true" tabindex="-1"></a>            )</span>
-<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. GENERATE TABLE</span></span>
-<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Make sorted table of prioritzed EEZs for this species</span></span>
-<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a>    priority_table <span class="ot">&lt;-</span> eez_mapv <span class="sc">|&gt;</span> </span>
-<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(rgn, rgn_key, Suitable_Habitat_km2) <span class="sc">|&gt;</span> </span>
-<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_drop_geometry</span>()</span>
-<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Return the map for this species</span></span>
-<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">list</span>(map1,priority_table))</span>
-<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Set warnings to display as they occur</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">warn =</span> <span class="dv">1</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Set ggplot theme</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">set_theme</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </section>
-<section id="prepare-data" class="level1">
-<h1>Prepare data</h1>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># LOAD DATA</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Load west coast EEZ vector file</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>eez <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"wc_regions_clean.shp"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Reading layer `wc_regions_clean' from data source 
-  `/Users/smsoriano/Documents/Documents - Nawiliwili/UCSB_MEDS/ssoriano22.github.io/posts/2026-12-02-aquaculture/data/wc_regions_clean.shp' 
-  using driver `ESRI Shapefile'
-Simple feature collection with 5 features and 5 fields
-Geometry type: MULTIPOLYGON
-Dimension:     XY
-Bounding box:  xmin: -129.1635 ymin: 30.542 xmax: -117.097 ymax: 49.00031
-Geodetic CRS:  WGS 84</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load bathymetry raster</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>bath <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"depth.tif"</span>))</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load sea surface temp (sst) rasters</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>sst_08 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2008.tif"</span>))</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>sst_09 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2009.tif"</span>))</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>sst_10 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2010.tif"</span>))</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>sst_11 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2011.tif"</span>))</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>sst_12 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2012.tif"</span>))</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Stack sst rasters</span></span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>sst_stack <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_08,sst_09,sst_10,sst_11,sst_12)</span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Check resolution and extent of sst_stack</span></span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"=== Sea Surface Temp Stack (K) ===</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>=== Sea Surface Temp Stack (K) ===</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Resolution:"</span>, <span class="fu">res</span>(sst_stack), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Resolution: 0.04166185 0.04165702 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Extent:    "</span>); <span class="fu">print</span>(<span class="fu">ext</span>(sst_stack))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Extent:    </code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>SpatExtent : -131.98475232999999, -114.98671702755556, 29.993052252666669, 49.988422964000002 (xmin, xmax, ymin, ymax)</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check resolution and extent of bath</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"=== Bathymetry (m) ===</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>=== Bathymetry (m) ===</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Resolution:"</span>, <span class="fu">res</span>(bath), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Resolution: 0.004166667 0.004166667 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Extent:    "</span>); <span class="fu">print</span>(<span class="fu">ext</span>(bath))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Extent:    </code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>SpatExtent : -132, -114, 28.999999999999996, 50 (xmin, xmax, ymin, ymax)</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Warning - CRS - confirm all three crs match, otherwise stop</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">same.crs</span>(eez,bath) <span class="sc">&amp;</span> <span class="fu">same.crs</span>(sst_stack, eez)){</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># All three CRS match - true</span></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="st">"SST Stack, West Coast EEZ, and Bathymetry data CRS all match!"</span>)</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># CRS match - false</span></span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"CRS do NOT match!"</span>)</span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "SST Stack, West Coast EEZ, and Bathymetry data CRS all match!"</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All CRS match, but EPSG code is missing from sst_stack WKT.</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign ESPG:4326 code to sst_stack WKT to avoid errors</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">crs</span>(sst_stack) <span class="ot">&lt;-</span> <span class="st">"EPSG:4326"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="process-data" class="level1">
-<h1>Process data</h1>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create raster with 1-layer of mean SST degC from 5-layer raster</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>sst_mean <span class="ot">&lt;-</span> <span class="fu">app</span>(sst_stack, <span class="at">fun =</span> <span class="st">"mean"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sst_mean) <span class="ot">&lt;-</span> <span class="st">"Mean_SST"</span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Check input and output raster layers to confirm</span></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Original SST stacked raster has:"</span>,<span class="fu">nlyr</span>(sst_stack),<span class="st">"layers"</span>,<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Original SST stacked raster has: 5 layers </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"New SST Mean raster has:"</span>,<span class="fu">nlyr</span>(sst_mean),<span class="st">"layer"</span>,<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>New SST Mean raster has: 1 layer </code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check units of SST_mean raster</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Original range of Mean SST (K) raster:"</span>,<span class="fu">minmax</span>(sst_mean))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Original range of Mean SST (K) raster: 278.13 306.045</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert SST_mean K to C (local operation - each cell)</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>sst_mean_C <span class="ot">&lt;-</span> sst_mean <span class="sc">-</span> <span class="fl">273.15</span></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Confirm units of SST_mean_C raster</span></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Transformed range of Mean SST (degC) raster:"</span>,<span class="fu">minmax</span>(sst_mean_C))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Transformed range of Mean SST (degC) raster: 4.98 32.895</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop the bath raster to the extent of the sst_mean_C raster</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Note: CRS must match</span></span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>bath_crop <span class="ot">&lt;-</span> <span class="fu">crop</span>(bath, sst_mean_C)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Resample bath raster to match sst_mean_C resolution using bilinear approach</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>bath_resampled <span class="ot">&lt;-</span> <span class="fu">resample</span>(bath_crop, sst_mean_C, <span class="at">method =</span> <span class="st">"bilinear"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Warning - confirm bathymetry and SST raster match before proceeding</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Note: compare crs, resolution, and extent</span></span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"Checking that rasters match in CRS, resolution, and extent..."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Checking that rasters match in CRS, resolution, and extent..."</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">same.crs</span>(bath_resampled,sst_mean_C)){</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># CRS match - true</span></span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="st">"CRS do match!"</span>)</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">all</span>(<span class="fu">res</span>(sst_mean_C) <span class="sc">==</span> <span class="fu">res</span>(bath_resampled))){</span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Resolution match - true</span></span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">print</span>(<span class="st">"Resolutions do match!"</span>)</span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="fu">ext</span>(sst_mean_C) <span class="sc">==</span> <span class="fu">ext</span>(bath_resampled)) {</span>
-<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Extent match - true</span></span>
-<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">print</span>(<span class="st">"Extents do match!"</span>)</span>
-<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>            <span class="fu">print</span>(<span class="st">"Success - rasters match in all required characteristics."</span>)</span>
-<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
-<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Extent match - false</span></span>
-<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>            <span class="fu">stop</span>(<span class="st">"Extents do NOT match!"</span>)</span>
-<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
-<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Resolution match - false</span></span>
-<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a>        <span class="fu">stop</span>(<span class="st">"Resolutions do NOT match!"</span>)</span>
-<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># CRS match - false</span></span>
-<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"CRS do NOT match!"</span>)</span>
-<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "CRS do match!"
-[1] "Resolutions do match!"
-[1] "Extents do match!"
-[1] "Success - rasters match in all required characteristics."</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stack sst_mean_C and bath_resampled rasters</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>ocean_raster <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_mean_C,bath_resampled)</span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Confirm stack</span></span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"New ocean_raster has"</span>,<span class="fu">nlyr</span>(ocean_raster),<span class="st">"layers.</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>New ocean_raster has 2 layers.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Layers are:"</span>,<span class="fu">names</span>(ocean_raster)[<span class="fu">nlyr</span>(ocean_raster)<span class="sc">-</span><span class="dv">1</span>],<span class="st">","</span>,<span class="fu">names</span>(ocean_raster)[<span class="fu">nlyr</span>(ocean_raster)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Layers are: Mean_SST , depth</code></pre>
-</div>
+<section id="function-setup" class="level2">
+<h2 class="anchored" data-anchor-id="function-setup">Function Setup</h2>
+<div class="cell" data-messages="false" data-warnings="false">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' FUNCTION - aquaculture_eez_eval()</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' This function generates a map and table showing the US West Coast Exclusive Economic</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#' Zones (EEZ) colored and ordered, respectively, by the amount of area "suitable" for </span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#' marine aquaculture in each zone (km^2) for a single species. "Suitability" is defined </span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#' by Sea Surface Temperature (SST) (degC) and water depth (m).</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#' </span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param species (Character) Species name</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param min_sst (Numeric) Minimum suitable SST for species (degC)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param max_sst (Numeric) Maximum suitable SST for species (degC)</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param min_depth (Numeric) Minimum suitable depth for species (m). Should be &lt;=0.</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param max_depth (Numeric) Maximum suitable depth for species (m). Should be &lt;=0.</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#' @return A results list with a tmap map object and priority summary table</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#' @examples</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#' aquaculture_eez_eval("Oysters", 11, 30, -70, 0)</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>aquaculture_eez_eval <span class="ot">&lt;-</span> <span class="cf">function</span>(species, min_sst, max_sst, min_depth, max_depth) {</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. IDENTIFY SUITABLE LOCATIONS</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set matrix for classify categories - tempC</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    rcl_matrix_tempC <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>                        min_sst, max_sst, <span class="dv">1</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>                        ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Reclassify tempC layer using tempC-defined suitability matrix </span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    oyster_tempC_zones <span class="ot">&lt;-</span> <span class="fu">classify</span>(ocean_raster[[<span class="dv">1</span>]], <span class="at">rcl =</span> rcl_matrix_tempC, <span class="at">others =</span> <span class="dv">0</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set matrix for classify categories - depthm</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    rcl_matrix_depthm <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>                        min_depth, max_depth, <span class="dv">1</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>                        ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Reclassify depthm layer using depthm-defined suitability matrix</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    oyster_depthm_zones <span class="ot">&lt;-</span> <span class="fu">classify</span>(ocean_raster[[<span class="dv">2</span>]], <span class="at">rcl =</span> rcl_matrix_depthm, <span class="at">others =</span> <span class="dv">0</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Multiply layers to classify by both tempC and depthm</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: Only 1*1 cells will stay 1</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    habitat_class <span class="ot">&lt;-</span> oyster_tempC_zones <span class="sc">*</span> oyster_depthm_zones</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Rename label</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">names</span>(habitat_class) <span class="ot">&lt;-</span> <span class="st">"Suitable_Habitat"</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. DETERMINE MOST SUITABLE EEZ</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Turn eez vector data into raster</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    eez_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez, habitat_class, <span class="at">field =</span> <span class="st">"rgn"</span>)</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Confirm rasterization of eez matches habitat_class raster</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Warning - confirm eez_raster and SST raster match before proceeding</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: compare crs, resolution, and extent</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">same.crs</span>(habitat_class,eez_raster)){</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>        <span class="co"># CRS match - true</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="fu">all</span>(<span class="fu">res</span>(habitat_class) <span class="sc">==</span> <span class="fu">res</span>(eez_raster))){</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Resolution match - true</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (<span class="fu">ext</span>(habitat_class) <span class="sc">==</span> <span class="fu">ext</span>(eez_raster)) {</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Extent match - true - all true!</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>            } <span class="cf">else</span> {</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Extent match - false</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>                <span class="fu">stop</span>(<span class="st">"Extents do NOT match!"</span>)</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Resolution match - false</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>            <span class="fu">stop</span>(<span class="st">"Resolutions do NOT match!"</span>)</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>        <span class="co"># CRS match - false</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>        <span class="fu">stop</span>(<span class="st">"CRS do NOT match!"</span>)</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Grid cell area needs to be determined since crs is EPSG:4326 (units = deg, not km)</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: m^2 is default unit for cellSize()</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>    habclass_cellarea <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(habitat_class, <span class="at">unit =</span> <span class="st">"km"</span>)</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Multiply each cell in habitat_class by the cellSize areas</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: Because unsuitable = 0, unsuitable cells area will = 0</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Note: Only suitable cells (1) will keep the size value (km^2)</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>    habitat_class_area <span class="ot">&lt;-</span> habitat_class <span class="sc">*</span> habclass_cellarea</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Rename to add units</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>    <span class="fu">names</span>(habitat_class_area) <span class="ot">&lt;-</span> <span class="st">"Suitable_Habitat_km2"</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate sum of suitable area in each EEZ using zonal operation</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>    <span class="co"># habitat_class_area = raster where every suitable pixel represents size in km^2</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>    <span class="co"># eez_raster = raster version of EEZ vector (EEZ regions)</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>    eez_priority <span class="ot">&lt;-</span> <span class="fu">zonal</span>(habitat_class_area, eez_raster, <span class="at">fun =</span> <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Sort eez regions by descending area</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>    eez_priority <span class="ot">&lt;-</span> eez_priority <span class="sc">|&gt;</span> </span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>        <span class="fu">arrange</span>(<span class="fu">desc</span>(Suitable_Habitat_km2))</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. GENERATE FIGURE</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set color palette</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>    color_palette <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#d9d9d9"</span>, <span class="st">"#0077b6"</span>)</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add back EEZ polygon geometries for plotting</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>    eez_mapv <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>        <span class="fu">left_join</span>(eez_priority, <span class="at">by =</span> <span class="st">"rgn"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Sort by desc. suitable area</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>        <span class="fu">arrange</span>(<span class="fu">desc</span>(Suitable_Habitat_km2))</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create EEZ region map colored by amount of suitable area</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add basemap</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>    map1 <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="at">server =</span> <span class="st">"Esri.WorldTopoMap"</span>) <span class="sc">+</span></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add EEZ polygons</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(eez_mapv) <span class="sc">+</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"Suitable_Habitat_km2"</span>,</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill_alpha =</span> <span class="fl">0.6</span>, <span class="co"># Transparency</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>                <span class="at">col =</span> <span class="st">"#36454F"</span>, <span class="co"># Border color</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Define color palette for 'aquaculture suitability' fill</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values =</span> color_palette),</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Re-label fill legend and adjust position</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Suitable Area (km^2)"</span>,</span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>                                        <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"right"</span>,<span class="st">"center"</span>))) <span class="sc">+</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add region key as text inside each EEZ polygon</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_text</span>(<span class="at">text =</span> <span class="st">"rgn_key"</span>,</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>            <span class="at">size =</span> <span class="fl">0.8</span>,</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>            <span class="at">col =</span> <span class="st">"#36454F"</span>) <span class="sc">+</span></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add compass and scalebar</span></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>,<span class="st">"bottom"</span>)) <span class="sc">+</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>,<span class="st">"bottom"</span>)) <span class="sc">+</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Adjust pdf figure sizing - turn off autoscale</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_options</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add figure title</span></span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="fu">paste</span>(<span class="st">"US West Coast EEZs:</span><span class="sc">\n</span><span class="st">Most Suitable Area for"</span>,</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>                    species,<span class="st">"Aquaculture"</span>),</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>                <span class="at">size =</span> <span class="fl">1.8</span>,</span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>                <span class="at">frame =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Adjust legend text, fonts, and margins</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_layout</span>(</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Specify legend title size</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>            <span class="at">legend.title.size =</span> <span class="fl">1.0</span>,</span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Specify legend text size</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>            <span class="at">legend.text.size =</span> <span class="fl">0.8</span>,</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Set font family</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>            <span class="at">text.fontfamily =</span> <span class="st">"sans"</span>,</span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Set inner margins to give scalebar room</span></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>            <span class="at">inner.margins =</span> <span class="fu">c</span>(<span class="fl">0.1</span>,<span class="fl">0.1</span>,<span class="fl">0.05</span>,<span class="fl">0.05</span>)</span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>            )</span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. GENERATE TABLE</span></span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Make sorted table of prioritzed EEZs for this species</span></span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>    priority_table <span class="ot">&lt;-</span> eez_mapv <span class="sc">|&gt;</span> </span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(rgn, rgn_key, Suitable_Habitat_km2) <span class="sc">|&gt;</span> </span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_drop_geometry</span>()</span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Return the map for this species</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">list</span>(map1,priority_table))</span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </section>
-<section id="determine-most-suitable-us-west-coast-eezs-for-marine-aquaculture" class="level1">
-<h1>Determine Most Suitable US West Coast EEZs for Marine Aquaculture</h1>
+<section id="data-loading-processing" class="level2">
+<h2 class="anchored" data-anchor-id="data-loading-processing">Data Loading &amp; Processing</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># LOAD DATA</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Load west coast EEZ vector file</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>eez <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"wc_regions_clean.shp"</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Load bathymetry raster</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>bath <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"depth.tif"</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Load sea surface temp (sst) rasters</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>sst_08 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2008.tif"</span>))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>sst_09 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2009.tif"</span>))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>sst_10 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2010.tif"</span>))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>sst_11 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2011.tif"</span>))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>sst_12 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"posts"</span>,<span class="st">"2026-12-02-aquaculture"</span>,<span class="st">"data"</span>,<span class="st">"average_annual_sst_2012.tif"</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Stack sst rasters</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>sst_stack <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_08,sst_09,sst_10,sst_11,sst_12)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Check resolution and extent of sst_stack</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"=== Sea Surface Temp Stack (K) ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Resolution:"</span>, <span class="fu">res</span>(sst_stack), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Extent:    "</span>); <span class="fu">print</span>(<span class="fu">ext</span>(sst_stack))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Check resolution and extent of bath</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"=== Bathymetry (m) ===</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Resolution:"</span>, <span class="fu">res</span>(bath), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Extent:    "</span>); <span class="fu">print</span>(<span class="fu">ext</span>(bath))</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Warning - CRS - confirm all three crs match, otherwise stop</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">same.crs</span>(eez,bath) <span class="sc">&amp;</span> <span class="fu">same.crs</span>(sst_stack, eez)){</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># All three CRS match - true</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="st">"SST Stack, West Coast EEZ, and Bathymetry data CRS all match!"</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># CRS match - false</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"CRS do NOT match!"</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="co"># All CRS match, but EPSG code is missing from sst_stack WKT.</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign ESPG:4326 code to sst_stack WKT to avoid errors</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="fu">crs</span>(sst_stack) <span class="ot">&lt;-</span> <span class="st">"EPSG:4326"</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="co"># Create raster with 1-layer of mean SST degC from 5-layer raster</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>sst_mean <span class="ot">&lt;-</span> <span class="fu">app</span>(sst_stack, <span class="at">fun =</span> <span class="st">"mean"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sst_mean) <span class="ot">&lt;-</span> <span class="st">"Mean_SST"</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Check input and output raster layers to confirm</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Original SST stacked raster has:"</span>,<span class="fu">nlyr</span>(sst_stack),<span class="st">"layers"</span>,<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"New SST Mean raster has:"</span>,<span class="fu">nlyr</span>(sst_mean),<span class="st">"layer"</span>,<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="co"># Check units of SST_mean raster</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Original range of Mean SST (K) raster:"</span>,<span class="fu">minmax</span>(sst_mean))</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert SST_mean K to C (local operation - each cell)</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>sst_mean_C <span class="ot">&lt;-</span> sst_mean <span class="sc">-</span> <span class="fl">273.15</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="co"># Confirm units of SST_mean_C raster</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Transformed range of Mean SST (degC) raster:"</span>,<span class="fu">minmax</span>(sst_mean_C))</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop the bath raster to the extent of the sst_mean_C raster</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="co"># Note: CRS must match</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>bath_crop <span class="ot">&lt;-</span> <span class="fu">crop</span>(bath, sst_mean_C)</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Resample bath raster to match sst_mean_C resolution using bilinear approach</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>bath_resampled <span class="ot">&lt;-</span> <span class="fu">resample</span>(bath_crop, sst_mean_C, <span class="at">method =</span> <span class="st">"bilinear"</span>)</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="co"># Warning - confirm bathymetry and SST raster match before proceeding</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="co"># Note: compare crs, resolution, and extent</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"Checking that rasters match in CRS, resolution, and extent..."</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">same.crs</span>(bath_resampled,sst_mean_C)){</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>    <span class="co"># CRS match - true</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="st">"CRS do match!"</span>)</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">all</span>(<span class="fu">res</span>(sst_mean_C) <span class="sc">==</span> <span class="fu">res</span>(bath_resampled))){</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Resolution match - true</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>        <span class="fu">print</span>(<span class="st">"Resolutions do match!"</span>)</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="fu">ext</span>(sst_mean_C) <span class="sc">==</span> <span class="fu">ext</span>(bath_resampled)) {</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Extent match - true</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>            <span class="fu">print</span>(<span class="st">"Extents do match!"</span>)</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>            <span class="fu">print</span>(<span class="st">"Success - rasters match in all required characteristics."</span>)</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Extent match - false</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>            <span class="fu">stop</span>(<span class="st">"Extents do NOT match!"</span>)</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Resolution match - false</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>        <span class="fu">stop</span>(<span class="st">"Resolutions do NOT match!"</span>)</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    <span class="co"># CRS match - false</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"CRS do NOT match!"</span>)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a><span class="co"># Stack sst_mean_C and bath_resampled rasters</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>ocean_raster <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_mean_C,bath_resampled)</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a><span class="co"># Confirm stack</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"New ocean_raster has"</span>,<span class="fu">nlyr</span>(ocean_raster),<span class="st">"layers.</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Layers are:"</span>,<span class="fu">names</span>(ocean_raster)[<span class="fu">nlyr</span>(ocean_raster)<span class="sc">-</span><span class="dv">1</span>],<span class="st">","</span>,<span class="fu">names</span>(ocean_raster)[<span class="fu">nlyr</span>(ocean_raster)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="us-west-coast-eez-evaluation" class="level1">
+<h1>US West Coast EEZ Evaluation:</h1>
 <section id="species-oysters" class="level2">
 <h2 class="anchored" data-anchor-id="species-oysters">Species: Oysters</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use aquaculture_eez_eval() to create map and table</span></span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>oyster_results <span class="ot">&lt;-</span> <span class="fu">aquaculture_eez_eval</span>(<span class="st">"Oysters"</span>, <span class="dv">11</span>, <span class="dv">30</span>, <span class="sc">-</span><span class="dv">70</span>, <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Checking that rasters match in CRS, resolution, and extent..."
-[1] "CRS do match!"
-[1] "Resolutions do match!"
-[1] "Extents do match!"
-[1] "Success - rasters match in all required characteristics."</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display map</span></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>oyster_results[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-messages="false">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use aquaculture_eez_eval() to create map and table</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>oyster_results <span class="ot">&lt;-</span> <span class="fu">aquaculture_eez_eval</span>(<span class="st">"Oysters"</span>, <span class="dv">11</span>, <span class="dv">30</span>, <span class="sc">-</span><span class="dv">70</span>, <span class="dv">0</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Display map</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>oyster_results[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="1056"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="1056"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Figure 1: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km<sup>2</sup>) for oysters marine aquaculture. Suitable area for oysters aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.</p>
-<div class="cell" data-tbl-cap="Total suitable area (km^2^) for oysters marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for oysters marine aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Make table for this species using kable</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(oyster_results[[<span class="dv">2</span>]],</span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"EEZ Region"</span>, <span class="st">"Region Key"</span>, <span class="st">"Total Suitable Habitat (km^2)"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Figure 2: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km<sup>2</sup>) for oysters marine aquaculture. Suitable area for oysters aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.</p>
+<div class="cell" data-messages="false" data-warnings="false" data-tbl-cap="Table 1: Total suitable area (km^2^) for oysters marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for oysters marine aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Make table for this species using kable</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(oyster_results[[<span class="dv">2</span>]],</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"EEZ Region"</span>, <span class="st">"Region Key"</span>, <span class="st">"Total Suitable Habitat (km^2)"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Total suitable area (km<sup>2</sup>) for oysters marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for oysters marine aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.</caption>
+<caption>Table 1: Total suitable area (km<sup>2</sup>) for oysters marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for oysters marine aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">EEZ Region</th>
@@ -703,36 +625,39 @@ Geodetic CRS:  WGS 84</code></pre>
 </section>
 <section id="species-iceland-scallop" class="level2">
 <h2 class="anchored" data-anchor-id="species-iceland-scallop">Species: Iceland scallop</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use aquaculture_eez_eval() to create map and table</span></span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Note: Iceland scallop temp range was ?-15 deg C, interpreted here as 0-15 degC</span></span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>scallop_results <span class="ot">&lt;-</span> <span class="fu">aquaculture_eez_eval</span>(<span class="st">"Iceland Scallop"</span>, <span class="dv">0</span>, <span class="dv">15</span>, <span class="sc">-</span><span class="dv">250</span>, <span class="sc">-</span><span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Checking that rasters match in CRS, resolution, and extent..."
-[1] "CRS do match!"
-[1] "Resolutions do match!"
-[1] "Extents do match!"
-[1] "Success - rasters match in all required characteristics."</code></pre>
+<div class="cell" data-messages="false" data-warnings="false">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use aquaculture_eez_eval() to create map and table</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Note: Iceland scallop temp range was ?-15 deg C, interpreted here as 0-15 degC</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>scallop_results <span class="ot">&lt;-</span> <span class="fu">aquaculture_eez_eval</span>(<span class="st">"Iceland Scallop"</span>, <span class="dv">0</span>, <span class="dv">15</span>, <span class="sc">-</span><span class="dv">250</span>, <span class="sc">-</span><span class="dv">4</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Display map</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>scallop_results[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: The scale bar would be 1.4 times as large when plotted at the top and 1.1 times
+as large when plotted at the center</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display map</span></span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>scallop_results[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="1056"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="1056"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Figure 2: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km<sup>2</sup>) for Iceland scallop (<em>Chlamys islandica</em>) marine aquaculture. Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degree C, and the depth requirement of 4 to 250 m.</p>
-<div class="cell" data-tbl-cap="Total suitable area (km^2^) for Iceland scallop marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m.">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Make table for this species using kable</span></span>
-<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(scallop_results[[<span class="dv">2</span>]],</span>
-<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"EEZ Region"</span>, <span class="st">"Region Key"</span>, <span class="st">"Total Suitable Habitat (km^2)"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Figure 3: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km<sup>2</sup>) for Iceland scallop (<em>Chlamys islandica</em>) marine aquaculture. Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degree C, and the depth requirement of 4 to 250 m.</p>
+<div class="cell" data-messages="false" data-warnings="false" data-tbl-cap="Table 2: Total suitable area (km^2^) for Iceland scallop marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m.">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Make table for this species using kable</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(scallop_results[[<span class="dv">2</span>]],</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"EEZ Region"</span>, <span class="st">"Region Key"</span>, <span class="st">"Total Suitable Habitat (km^2)"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Total suitable area (km<sup>2</sup>) for Iceland scallop marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m.</caption>
+<caption>Table 2: Total suitable area (km<sup>2</sup>) for Iceland scallop marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m.</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">EEZ Region</th>
@@ -772,8 +697,8 @@ Geodetic CRS:  WGS 84</code></pre>
 </div>
 </section>
 </section>
-<section id="reflection" class="level1">
-<h1>Reflection</h1>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
 <p>In this analysis, the US West Coast Exclusive Economic Zones (EEZs) were assessed to determine the most suitable EEZs for expanding marine aquaculture. “Suitability” of an EEZ for marine aquaculture of a species was determined by calculating the total amount of area (km<sup>2</sup>) in that EEZ that met the temperature and depth requirements for that species. Two potential marine aquaculture species were explored: oysters, with a temperature range of 11 to 30 degC and a depth range of 0 to 70 m, and Iceland scallops, with a temperature range of “?” to 15 degrees and a depth range of 4 to 250 m (Palomares, et al.). The “?” lower end of the scallop temperature range was assumed to be 0 for the purposes of this analysis.</p>
 <p>The Central California (CA-C) EEZ contained the most suitable area for oysters marine aquaculture with 4373.56 km<sup>2</sup>, while Northern California (CA-N) contained the least with 323.91 km<sup>2</sup> (Figure 1, Table 1). Oregon (OR) only had slightly more suitable area with 1395.73 km<sup>2</sup>, while Southern California (CA-S) and Washington (WA) had 3329.90 and 3091.52 km<sup>2</sup>, respectively. For Iceland scallops marine aquaculture, the OR and WA EEZs contained the most suitable area at 17614.63 and 17300.07 km<sup>2</sup>, respectively (Figure 2, Table 2). CA-C had the next most suitable area at 9682.72 km<sup>2</sup>, followed by CA-N at 8420.54 km<sup>2</sup> and CA-S at 4208.66 km<sup>2</sup>. Overall, these results suggest that there is more area for potential Iceland scallop marine aquaculture than oysters marine aquaculture in US West Coast EEZs. If only one EEZ were chosen for both species based on this analysis, the CA-C EEZ potentially has the most suitable marine aquaculture area for both species.</p>
 </section>
@@ -784,25 +709,51 @@ Geodetic CRS:  WGS 84</code></pre>
 <p>GEBCO Compilation Group. (2022). GEBCO_2022 Grid [Data set]. British Oceanographic Data Centre, National Oceanography Centre, NERC, UK. https://doi.org/10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c.</p>
 <p>NOAA Coral Reef Watch. (2018). Daily global 5km satellite sea surface temperature anomaly (Version 3.1). U.S. Department of Commerce, National Oceanic and Atmospheric Administration. https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php.</p>
 <p>Palomares, M. L. D., &amp; Pauly, D. (Eds.). (n.d.). Country species summary: Chlamys islandica in United States. SeaLifeBase. Retrieved November 5, 2026, from https://www.sealifebase.ca/country/CountrySpeciesSummary.php?c_code=840&amp;id=47720.</p>
-</section>
-<section id="references" class="level1">
-<h1>References</h1>
-<p><a href="https://eds-223-geospatial.github.io/">EDS223</a> - <a href="https://bren.ucsb.edu/masters-programs/master-environmental-data-science">UCSB MEDS 2027</a></p>
+
 
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{soriano2026,
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bostwick2023cages" class="csl-entry" role="listitem">
+Bostwick, Mason. 2023. <span>“Floating Oyster Cages in Australia.”</span> Photograph. The Oyster Encyclopedia, July 18. <a href="https://oysterencyclopedia.com/oyster-aquaculture-techniques/">https://oysterencyclopedia.com/oyster-aquaculture-techniques/</a>.
+</div>
+<div id="ref-flanders2026regions" class="csl-entry" role="listitem">
+Flanders Marine Institute. 2026. <span>“<span class="nocase">MarineRegions.org</span>: Maritime Boundaries Geodatabase, Exclusive Economic Zones (<span>EEZ</span>).”</span> <a href="https://www.marineregions.org/eez.php">https://www.marineregions.org/eez.php</a>.
+</div>
+<div id="ref-gebco2022bath" class="csl-entry" role="listitem">
+GEBCO Compilation Group. 2022. <span>“<span>GEBCO_2022</span> Grid.”</span> British Oceanographic Data Centre, National Oceanography Centre, NERC, UK. <a href="https://doi.org/10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c">https://doi.org/10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c</a>.
+</div>
+<div id="ref-gentry2017aqua" class="csl-entry" role="listitem">
+Gentry, Rebecca R., Halley E. Froehlich, Dietmar Grimm, et al. 2017. <span>“Mapping the Global Potential for Marine Aquaculture.”</span> <em>Nature Ecology &amp; Evolution</em> 1: 1317–24. <a href="https://doi.org/10.1038/s41559-017-0257-9">https://doi.org/10.1038/s41559-017-0257-9</a>.
+</div>
+<div id="ref-hall2011blue" class="csl-entry" role="listitem">
+Hall, Stephen J., Anne Delaporte, Michael J. Phillips, Malcolm Beveridge, and Michael O’Keefe. 2011. <em>Blue Frontiers: Managing the Environmental Costs of Aquaculture</em>. The WorldFish Center.
+</div>
+<div id="ref-noaa2018sst" class="csl-entry" role="listitem">
+NOAA Coral Reef Watch. 2018. <span>“Daily Global 5km Satellite Sea Surface Temperature Anomaly.”</span> Version 3.1. U.S. Department of Commerce, National Oceanic; Atmospheric Administration. <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php</a>.
+</div>
+<div id="ref-palomares2026scallopdata" class="csl-entry" role="listitem">
+Palomares, Maria Lourdes D., and Daniel Pauly, eds. n.d. <span>“Country Species Summary: <em>Chlamys Islandica</em> in <span>United States</span>.”</span> SeaLifeBase. Accessed November 5, 2026. <a href="https://www.sealifebase.ca/country/CountrySpeciesSummary.php?c_code=840&amp;id=47720">https://www.sealifebase.ca/country/CountrySpeciesSummary.php?c_code=840&amp;id=47720</a>.
+</div>
+<div id="ref-vanDerSchatteOlivier2020bivalve" class="csl-entry" role="listitem">
+Schatte Olivier, Andrew van der, Laurence Jones, Lewis Le Vay, Michael Christie, James Wilson, and Shelagh K. Malham. 2020. <span>“A Global Review of the Ecosystem Services Provided by Bivalve Aquaculture.”</span> <em>Reviews in Aquaculture</em> 12 (1): 3–25. <a href="https://doi.org/10.1111/raq.12301">https://doi.org/10.1111/raq.12301</a>.
+</div>
+<div id="ref-theuerkauf2019spatial" class="csl-entry" role="listitem">
+Theuerkauf, Seth J., Jr. Morris James A., Tiffany J. Waters, Lisa C. Wickliffe, Heidi K. Alleway, and Robert C. Jones. 2019. <span>“A Global Spatial Analysis Reveals Where Marine Aquaculture Can Benefit Nature and People.”</span> <em>PLOS ONE</em> 14 (10). <a href="https://doi.org/10.1371/journal.pone.0222282">https://doi.org/10.1371/journal.pone.0222282</a>.
+</div>
+<div id="ref-umaine2025scallop" class="csl-entry" role="listitem">
+University of Maine. 2025. <span>“Atlantic Sea Scallops Attached to Ear-Hanging Lines Underwater.”</span> Photograph. UMaine News, April 1. <a href="https://umaine.edu/news/2025/04/umaine-research-examines-best-methods-for-growing-atlantic-sea-scallops/">https://umaine.edu/news/2025/04/umaine-research-examines-best-methods-for-growing-atlantic-sea-scallops/</a>.
+</div>
+</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{soriano2026,
   author = {Soriano, Sophia},
-  title = {Prioritizing {Sustainable} {Protein} {Sources} with {Marine}
-    {Aquaculture}},
+  title = {Bivalve {Bonanza}},
   date = {2026-12-02},
   url = {https://ssoriano22.github.io/posts/2026-12-02-aquaculture/},
   langid = {en}
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-soriano2026" class="csl-entry quarto-appendix-citeas" role="listitem">
-Soriano, Sophia. 2026. <span>“Prioritizing Sustainable Protein Sources
-with Marine Aquaculture.”</span> December 2. <a href="https://ssoriano22.github.io/posts/2026-12-02-aquaculture/">https://ssoriano22.github.io/posts/2026-12-02-aquaculture/</a>.
+Soriano, Sophia. 2026. <span>“Bivalve Bonanza.”</span> December 2. <a href="https://ssoriano22.github.io/posts/2026-12-02-aquaculture/">https://ssoriano22.github.io/posts/2026-12-02-aquaculture/</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
