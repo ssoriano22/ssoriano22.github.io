@@ -1,7 +1,7 @@
 ---
 title: "Bivalve Bonanza"
 description: "Prioritizing Sustainable Protein Sources with Marine Aquaculture"
-date: 12-02-2026
+date: 2026-12-02
 categories: [Quarto, R, MEDS, Geospatial, Aquaculture, Marine, Ocean]
 bibliography: references.bib
 citation:
@@ -10,28 +10,30 @@ image: ../../images/oyster_aquaculture.png
 draft: false
 ---
 
-One of the most prevalent issues today effecting global communities is hunger. Current and historical land-based means of growing crops and livestock have proved to be insufficient to meet the global demand - either due to land constraints (actual or sociopolitical) or environmental restrictions stemming from concerns about animal or fertilizer pollution [@hall2011blue]. Recent studies have not only included investigation into how to reduce these environmental effects, but have also been exploring potential alternative means of food production.
+Global food security remains one of the most prevalent challenges impacting communities today. Traditional land-based agriculture - growing crops and livestock - is increasingly strained to meet the global demand, whether because of physical or political land constraints, or because of environmental concern about animal waste or fertilizer runoff pollution [@hall2011blue]. As a result, recent studies have focused not only on investigating methods of reducing farming's environmental footprint, but also on exploring alternative means of food production.
 
-Aquaculture - the farming of fish and other marine organisms (algae, bivalves, etc.) - shows great potential as a expandable source of both global food and socioeconomic benefits. One research group investigating this potential calculated that only 0.015% of available global ocean area was needed to meet the current global demand for seafood [@gentry2017aqua]. At least partially due to this apparent near-miraculous combination of high food yield low area impact, in recent years aquaculture practices have been growing rapidly, with resulting primary food production estimated at $243.5 billion USD globally [@theuerkauf2019spatial]. Many communities participating in this aquaculture boom are finding that certain types of aquaculture are proving to have additional benefits beyond food production. Bivalve farming - growing and harvesting organisms like oysters and scallops - has additional community benefits beyond food production and economy boosts. These organisms are naturally key elements in nutrient remediation, working to cycle significant quanitities of marine nitrogen and phosphorous [@vanDerSchatteOlivier2020bivalve]. Therefore, bivalve farms have been noted to not only provide food and economic support, but also help aid in ocean ecosystem maintenance and restoration. Furthermore, in addition to meat products and environmental regulation, some farmed bivalves produce useable byproducts like shell and pearl that can be used for a variety of agricultural, socioeconomic, and cultural purposes [@vanDerSchatteOlivier2020bivalve].
+Aquaculture - the farming of fish and other aquatic organisms like algae and bivalves - shows great potential as an expandable, global source of both food and socioeconomic benefits. One research group quantified this potential, calculating that only 0.015% of available global ocean area is needed to meet the current global demand for seafood [@gentry2017aqua]. Driven at least in part by this combination of large food yield and small area footprint, aquaculture practices have grown rapidly in recent years, with global primary food production from aquaculture now estimated at $243.5 billion USD [@theuerkauf2019spatial].
 
-Obviously, bivalve aquaculture farms have enormous potential - but only if established and managed properly. How do we determine the "best" locations for bivalve aquaculture?
+However, not all aquaculture is equal. Bivalve farming - growing and harvesting filter feeders like oysters and scallops - offers additional community benefits beyond food and monetary income. These water-filtering organisms are naturally key elements in nutrient remediation, working to cycle significant quantities of marine nitrogen and phosphorus [@vanDerSchatteOlivier2020bivalve]. Well-managed bivalve farms can therefore support ocean ecosystem health and restoration alongside that of local economies. Some farmed bivalves also produce usable byproducts, like shell and pearl, that can be used for a variety of agricultural, socioeconomic, and cultural purposes [@vanDerSchatteOlivier2020bivalve].
 
-This question has been a main focus for fisheries science in the last several years, as many factors need to be considered when making this judgement. One study comprehensively incorporated environmental, socioeconomic, and human health concerns to establish high opportunity marine ecoregions (HOMEs) throughout Europe, North and South America, Asia, and Oceania based on determined Restorative Aquaculture Opportunity Index (RAOI) scores [@theuerkauf2019spatial]. Essentially, this index indicated areas where bivalve or seaweed aquaculture would have the best environmental and socioeconomic impact, and the lowest negative human health impact. Knowing where to focus government and international organization efforts to advocate for and construct new aquaculture farms is vital to being able to develop successful aquaculture industries that not only give back to their communities both socioeconomically and culturally, but also help maintain native marine ecosystems.
+Of course, bivalve aquaculture can only reach its full potential if farms are established and managed properly. So how do we determine the "best" locations for it?
 
-Having grown up on the US west coast, I was curious about the potential for aquaculture expansion along my native coastline. So, I decided to choose two bivalves I could find habitat information on - oysters and Icelandic scallops - and determine the best US west coast Exclusive Economic Zones (EEZs) for aquaculture cultivation of each species. Given that the scope of this project is limited to the US, the two factors used here to determine "best fit" for each species are ecosystem-related: ideal sea surface temperature (SST) and ideal depth.
+Answering this question has been a major focus of aquaculture research in recent years, since so many factors are involved when making this judgement. One study comprehensively incorporated environmental, socioeconomic, and human health concerns into a Restorative Aquaculture Opportunity Index (RAOI), which the authors used to determine high opportunity marine ecoregions (HOMEs) for bivalve and seaweed aquaculture across Europe, North and South America, Asia, and Oceania [@theuerkauf2019spatial]. Essentially, this index indicated areas where aquaculture would have the most environmental and socioeconomic benefits, while having the lowest risk to human health. Tools like this index help governments and international organizations direct their efforts towards new farms that are most likely to succeed - thereby simultaneously supporting coastal communities and helping to maintain native marine ecosystems.
+
+On a more basic level than an index like RAOI is a simpler question - can a species physically survive and grow in a selected location? Having grown up on the US West Coast, I was curious about the potential for bivalve aquaculture expansion along my native coastline at this basic level. In this post, I chose two bivalves with available habitat information - oysters and Iceland scallops (_Chlamys islandica_) - and determined which US West Coast Exclusive Economic Zones (EEZs) contain the most suitable habitat for aquaculture of each species. Here, "suitable" is defined by two biophysical requirements: sea surface temperature in degrees C (SST) and water depth in meters. Following this definition, I will clarify that this analysis is an initial screen for where bivalve farms _could_ biologically go, not necessarily accounting for all the variables noted earlier informing where they _should_ go.
 
 ![Oysters & Scallops](../../images/fig1.png)
 Figure 1: Pictures of oyster (top) and scallop (bottom) aquaculture [@bostwick2023cages; @umaine2025scallop].
 
-The below project analysis was completed in R - the following sections contain the code used to clean and process the data used here to determine and map the best US west coast EEZs for potential oyster and Icelandic scallop aquaculture development [@flanders2026regions; @gebco2022bath; @noaa2018sst; @palomares2026scallopdata].
+The below project analysis was completed in R - the following sections contain the code used to clean and process the data used here to determine and map the best US West Coast EEZs for potential oyster and Iceland scallop aquaculture development [@flanders2026regions; @gebco2022bath; @noaa2018sst; @palomares2026scallopdata].
 
 # Setup
 
 ## Package Loading
 
 ```{r}
-#| messages: false
-#| warnings: false
+#| message: false
+#| warning: false
 #| output: false
 #| code-fold: true
 
@@ -53,8 +55,8 @@ set_theme(theme_bw())
 ## Function Setup
 
 ```{r}
-#| messages: false
-#| warnings: false
+#| message: false
+#| warning: false
 #| code-fold: true
 
 #' FUNCTION - aquaculture_eez_eval()
@@ -322,7 +324,7 @@ cat("Layers are:",names(ocean_raster)[nlyr(ocean_raster)-1],",",names(ocean_rast
 
 ```{r}
 #| warning: false
-#| messages: false
+#| message: false
 #| code-fold: true
 #| fig-width: 11
 #| fig-height: 9
@@ -332,13 +334,13 @@ oyster_results <- aquaculture_eez_eval("Oysters", 11, 30, -70, 0)
 # Display map
 oyster_results[[1]]
 ```
-Figure 2: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for oysters marine aquaculture. Suitable area for oysters aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.
+Figure 2: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for oysters aquaculture. Suitable area for oysters aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.
 
 ```{r}
-#| messages: false
-#| warnings: false
+#| message: false
+#| warning: false
 #| code-fold: true
-#| tbl-cap: "Table 1: Total suitable area (km^2^) for oysters marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for oysters marine aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m."
+#| tbl-cap: "Table 1: Total suitable area (km^2^) for oyster aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for oyster aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m."
 
     # Make table for this species using kable
     knitr::kable(oyster_results[[2]],
@@ -349,8 +351,8 @@ Figure 2: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by am
 ## Species: Iceland scallop
 
 ```{r}
-#| messages: false
-#| warnings: false
+#| message: false
+#| warning: false
 #| code-fold: true
 #| fig-width: 11
 #| fig-height: 9
@@ -361,11 +363,11 @@ scallop_results <- aquaculture_eez_eval("Iceland Scallop", 0, 15, -250, -4)
 # Display map
 scallop_results[[1]]
 ```
-Figure 3: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for Iceland scallop (_Chlamys islandica_) marine aquaculture. Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degree C, and the depth requirement of 4 to 250 m.
+Figure 3: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for Iceland scallop (_Chlamys islandica_) marine aquaculture. Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m.
 
 ```{r}
-#| messages: false
-#| warnings: false
+#| message: false
+#| warning: false
 #| code-fold: true
 #| tbl-cap: "Table 2: Total suitable area (km^2^) for Iceland scallop marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m."
 
@@ -375,20 +377,17 @@ Figure 3: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by am
         col.names = c("EEZ Region", "Region Key", "Total Suitable Habitat (km^2)"))
 ```
 
-# Conclusion
+# Results: Pearls of Wisdom
 
-In this analysis, the US West Coast Exclusive Economic Zones (EEZs) were assessed to determine the most suitable EEZs for expanding marine aquaculture. "Suitability" of an EEZ for marine aquaculture of a species was determined by calculating the total amount of area (km^2^) in that EEZ that met the temperature and depth requirements for that species. Two potential marine aquaculture species were explored: oysters, with a temperature range of 11 to 30 degC and a depth range of 0 to 70 m, and Iceland scallops, with a temperature range of "?" to 15 degrees and a depth range of 4 to 250 m (Palomares, et al.). The "?" lower end of the scallop temperature range was assumed to be 0 for the purposes of this analysis.
+So based on this analysis, where along the US West Coast does bivalve aquaculture have the most biological potential? The answer very much depends on the species. Oyster habitat area was most prevalent in the Central California EEZ (CA-C) with 4373.56 km^2^, followed by the Southern California EEZ (CA-S) and Washington EEZ (WA) at 3329.90 and 3091.52 km^2^, respectively (Figure 2, Table 1). The remaining EEZs contained far less habitable area for oysters, with Oregon EEZ (OR) at 1395.73 km^2^, and Northern California EEZ (CA-N) even lower at 323.91 km^2^. Iceland scallops showed a more northern pattern reflecting their preference for cooler water (up to 15 degrees C), with OR and WA containing the most suitable area at 17614.63 and 17300.07 km^2^, respectively (Figure 3, Table 2). Iceland scallop habitat area generally decreased in the more southern EEZs - dropping to nearly half in CA-C at 9682.72 km^2^ and CA-N at 8420.54 km^2^, and to about a quarter in CA-S at only 4208.66 km^2^. The wider acceptable depth range of the Iceland scallop - 4 to 250 m - also explains why more suitable area was found for these scallops across almost all EEZs compared to oysters, which prefer a 0 to 70 m depth range [@palomares2026scallopdata]. 
 
-The Central California (CA-C) EEZ contained the most suitable area for oysters marine aquaculture with 4373.56 km^2^, while Northern California (CA-N) contained the least with 323.91 km^2^ (Figure 1, Table 1). Oregon (OR) only had slightly more suitable area with 1395.73 km^2^, while Southern California (CA-S) and Washington (WA) had 3329.90 and 3091.52 km^2^, respectively. For Iceland scallops marine aquaculture, the OR and WA EEZs contained the most suitable area at 17614.63 and 17300.07 km^2^, respectively (Figure 2, Table 2). CA-C had the next most suitable area at 9682.72 km^2^, followed by CA-N at 8420.54 km^2^ and CA-S at 4208.66 km^2^. Overall, these results suggest that there is more area for potential Iceland scallop marine aquaculture than oysters marine aquaculture in US West Coast EEZs. If only one EEZ were chosen for both species based on this analysis, the CA-C EEZ potentially has the most suitable marine aquaculture area for both species.
+There wasn't a single EEZ that won out in terms of habitable area for both species. CA-C came in first for the most potential oyster area and third for potential Iceland scallop area, and therefore was the highest ranking contender if only one EEZ needed to be selected for both bivalve species. However, WA contained the most suitable area across both species, totaling almost 20,400 km^2^ of combined habitat space - though, notably, mostly scallop area. Choosing between CA-C and WA based on habitat suitability as defined here would depend on whether the decision-maker favored supporting one species well, or both species as well as possible.
 
-# Data
+It is important to clarify once again that these results are solely based on two biophysical measurements - water temperature and depth. Other likely biological and socioeconomic factors that indices like RAOI incorporate, such as water and nutrient pollution and economic need, are not accounted for here. Their inclusion in this analysis would likely affect the above conclusions, as rural vs. urban environment types would also affect habitat suitability for aquaculture through different categories of pollution and uses of coastal space. It should also be noted that the sub-arctic Iceland scallop was chosen as a representative scallop species due to the availability of habitat data - choosing a species better suited to the more temperate western US coast in the future would improve the realism of this analysis's conclusions.
 
-The species, SST, Bathymetry, and EEZ data used in this analysis was provided by the instructor for this EDS223 class, downloaded in previous years from the links below.
+Despite the above limitations, these results suggest that the US West Coast has thousands of square kilometers of habitat biophysically suitable for aquaculture of two bivalves - oysters and Iceland scallops. With the addition of relevant socioeconomic and human health data, a similar workflow to the one described in this post could help focus organizational efforts to the best locations for expanding bivalve aquaculture - enabling communities to improve their food security and economic prospects while contributing to the preservation of their local coastal ecosystems.
 
-Flanders Marine Institute (2026): MarineRegions.org. https://www.marineregions.org/eez.php
 
-GEBCO Compilation Group. (2022). GEBCO_2022 Grid [Data set]. British Oceanographic Data Centre, National Oceanography Centre, NERC, UK. https://doi.org/10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c.
+# Data Sources
 
-NOAA Coral Reef Watch. (2018). Daily global 5km satellite sea surface temperature anomaly (Version 3.1). U.S. Department of Commerce, National Oceanic and Atmospheric Administration. https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php.
-
-Palomares, M. L. D., & Pauly, D. (Eds.). (n.d.). Country species summary: Chlamys islandica in United States. SeaLifeBase. Retrieved November 5, 2026, from https://www.sealifebase.ca/country/CountrySpeciesSummary.php?c_code=840&id=47720.
+The species, SST, Bathymetry, and EEZ data used in this analysis were provided by the instructor for this EDS 223 class, downloaded in previous years from the links in the references section below.
