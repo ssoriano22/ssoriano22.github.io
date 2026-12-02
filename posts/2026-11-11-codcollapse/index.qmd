@@ -6,7 +6,7 @@ categories: [Quarto, R, MEDS, Geospatial, Aquaculture, Marine, Ocean]
 bibliography: references.bib
 citation:
   url: https://ssoriano22.github.io/posts/2026-11-11-codcollapse/
-image: ../../images/codswim.png
+image: ../../images/codswim.jpg
 draft: false
 ---
 
