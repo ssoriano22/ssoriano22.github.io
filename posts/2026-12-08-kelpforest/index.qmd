@@ -1,0 +1,417 @@
+---
+title: "Effect of MPAs on Kelp Forest Resilience to Marine Heat Waves"
+description: "Using a Poisson distribution to model the effect of MPA status and water temperature on kelp forest species richness"
+date: 2026-12-08
+categories: [Quarto, R, MEDS, Statistical Analysis, California, Kelp Forests, MPAs]
+bibliography: references.bib
+citation:
+  url: https://ssoriano22.github.io/posts/2026-12-08-kelpforest/
+image: ../../images/kelpforest.jpeg
+draft: false
+---
+
+Kelp forests play important roles in preserving global biodiversity, performing ocean carbon (CO2) absorption, providing biomass and nursery habitats related to the fishing industry, and protecting coastline communities from erosion effects [@jansen2023kelp; @kelpforestalliance2024services]. There is an assumption in some policy and scientific communities that MPAs - originally designed to conserve kelp forest ecosystems and rebuild fishery habitats after overfishing events - also protect these ecological communities from the effects of climate change, like marine heatwave (MHW)-caused damage. Many global communities rely on fishing economies, and if negative effects from MHWs and other climate change-related events are, in fact, being ameliorated by the existence of MPAs, that would be a fantastic side-effect. However, there appears to be disagreement in scientific and policy opinions on whether or not there is evidence that MPAs render any positive effect on California kelp forest communities [@ober2025mpa; @ortizvilla2025mpa; @smith2023mpa]. If MPAs are not actually having a positive effect on ecosystem resilience to MHWs, this needs to be identified and another type of ecosystem remediation is needed to protect essential kelp forest communities from the effects of climate change.
+
+![Kelp Forest Picture](../../images/kelpforest2.jpg)
+**Figure 1:** Picture of a kelp forest in the Channel Islands area with a school of blacksmith fish. Photo taken by @gabara2023kelp.
+
+For this analysis, species richness will be used as a surrogate measurement for ecosystem resilience. The directed acyclic diagram (DAG) in Figure 2 maps out the environmental relationships between various factors possibly affecting species richness in kelp forests. In this blog post, two predictors will be used to estimate species richness: 1) water temperature - converted into categories for before, during, and after the 2014-2016 MHW, and 2) MPA status - whether a kelp forest was in an MPA (at least partially protected from fishing activity) or reference area (unprotected). Pollution and pH are not in my dataset, which could introduce bias into my results as both have potentially major effects on species survivability in kelp forests. While some water temperature information was available in the PISCO dataset used in this analysis, MHW categories of before, during, and after were determined and used instead to avoid incorporating seasonal water temperature changes into the model's predictions.
+
+Here, a model will be designed to answer the following question: Did kelp forests in Southern California marine protected areas (MPAs) have better resilience to the 2014-2016 marine heatwave (MHW) than unprotected Southern California Kelp Forests? In this analysis, resilience is defined as less change in the observed statistic (species richness) from before (2011-2013) to during (2014-2016) and before to after (2017-2019).
+
+```{mermaid}
+flowchart LR
+  %% Create DAG
+  %% Water temp affects nutrient and prey availability for predator species
+  water_temp --> species_richness
+  %% PH affects nutrient and prey availability for predator species
+  pH --> species_richness
+  %% MPA_status affects fishing/harvesting/outside access which impacts species richness
+  MPA_status --> species_richness
+  %% Pollution can make water more or less acidic depending on the pollution type
+  pollution --> pH
+  %% Pollution can introduce poisons to the ecosystem
+  pollution --> species_richness
+  %% Climate change effects can reduce the number of species
+  climate_change[climate change] --> species_richness
+  %% Climate change effects can increase water temp
+  climate_change --> water_temp
+```
+**Figure 2:** DAG displaying the relationships between variables, including MPA status and water temperature, related to species richness in kelp forests.
+
+## Statistical Analysis
+
+### Data Loading & Processing
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| code-fold: TRUE
+
+# Load packages
+library(tidyverse)
+library(here)
+library(ggpubr)
+
+set.seed(222)
+set_theme(theme_bw())
+```
+
+For the analysis, data from the Partnership for Interdisciplinary Studies of Coastal Oceans (PISCO) was downloaded from their data catalog (see Data section at the end of this post). This dataset contains kelp forest survey records from September 1999 to December 2024 for reference and MPA sites in California and Oregon. To start, we'll load the three relevant files for this analysis - the fish transect-level survey data, the site table to connect site abbreviations in the fish data with their protection status, and the taxa table to connect taxa classcodes with actual species names.
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| code-fold: FALSE
+
+# Load data
+# Fish transect-level survey
+fish_df <- read_csv(here('posts','2026-12-08-kelpforest','data','PISCO_kelpforest_fish.1.11.csv'))
+# Site table (MPA status)
+site_df <- read_csv(here('posts','2026-12-08-kelpforest','data','PISCO_kelpforest_site_table.1.11.csv'))
+# Taxa table (Classcode definition)
+taxa_df <- read_csv(here('posts','2026-12-08-kelpforest','data','PISCO_kelpforest_taxon_table.1.11.csv'))
+```
+
+The taxa table file was used as a reference when exploring the PISCO datasets in order to understand which species were included in this PISCO survey. For the other two data files, four processing steps are needed to organize and format this information for modeling our question.
+
+First, both the site and fish datasets need to be filtered to our time, region and statuses of interest: 2011-2019 Southern California reference or MPA sites. Secondly, the site table - containing the information for whether each observation site was a reference or MPA site - needs to be merged with the main fish survey data. Thirdly, a MHW category column needs to be created to classify each transect-level observation as "Before", "During", or "After" the 2014-2016 MHW, based on survey year. This will serve as a proxy variable for water temperature, for reasons noted earlier in this post. Finally, the data will be grouped to calculate species richness per site-month, along with the number of transects per site-month which will be used to account for sampling effort. Two other variables that may be used in future analyses were also calculated, but will not be discussed further here - total biomass (g) and mean water temperature (deg C).
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| code-fold: FALSE
+
+# Find columns to merge on btwn fish and site dfs
+shared_cols_fish <- intersect(colnames(fish_df), colnames(site_df))
+
+# Filter sites df before join
+site_filt_df <- site_df |> 
+                # Keep Southern CA sites and remove any site_status "N/A"s
+                filter((campus == "UCSB") & (site_status %in% c("mpa","reference"))) |> 
+                # Group by site (site name), site_status (site type - mpa or reference)
+                group_by(site, site_status) |>  
+                # Remove duplicate rows - only need one row per site, site_status
+                slice(1) |> 
+                ungroup() |> 
+                # Keep relevant columns in site df for mpa/ref status labeling of fish_df
+                dplyr::select(site, MPA_Name, mpa_type, site_status)
+
+# Merge mpa status to fish df
+fish_mpa_df <- fish_df |> 
+                # Filter to relevant years, Southern CA
+                filter((survey_year >= 2011) & (survey_year <= 2019) & (campus == "UCSB")) |> 
+                # Remove unecessary and duplicate columns
+                dplyr::select(-campus,-year,-method) |> 
+                # Join to site_filt_df to label mpa/ref sites
+                inner_join(site_filt_df,
+                           by = join_by(site)
+                           ) |> 
+                # Remove MPAs without a type (only SMR or SMCA), also keep references
+                filter((mpa_type %in% c("SMR", "SMCA")) | (site_status == "reference")) |> 
+                # Create MHW year categories
+                mutate(MHW_Category = ifelse(
+                            (survey_year >= 2014 & survey_year <= 2016),
+                            "During",
+                            ifelse(
+                                (survey_year >= 2017),
+                                "After",
+                                "Before"
+                            )
+                )) |> 
+                mutate(MHW_Category = factor(MHW_Category, levels = c("Before", "During", "After")),
+                        site_status = factor(site_status, levels = c("reference", "mpa"))) |> 
+                # Calculate species richness (distinct classcode count) and total biomass_g (sum row_weight_g) per site, site_status, year, month combo
+                summarise(species_richness = n_distinct(classcode),
+                          total_biomass_g = sum(row_weight_g, na.rm = TRUE),
+                          mean_temp_C = mean(temp, na.rm = TRUE),
+                          n_transects = n_distinct(paste(day, zone, level, transect)),
+                          .by = c(survey_year, month, MPA_Name, mpa_type, site, site_status, MHW_Category))
+```
+
+```{r}
+#| include: FALSE
+
+# Assess whether n_transects is diff btwn MPA and ref sites
+ntran_ss_sum <- fish_mpa_df |> 
+                  summarise(mean_n_transect = mean(n_transects, na.rm = TRUE),
+                            median_n_transect = median(n_transects, na.rm = TRUE),
+                            .by = site_status)
+
+# Assess whether n_transects is diff btwn MHW categories
+ntran_mhw_sum <- fish_mpa_df |> 
+                  summarise(mean_n_transect = mean(n_transects, na.rm = TRUE),
+                            median_n_transect = median(n_transects, na.rm = TRUE),
+                            .by = MHW_Category)
+
+# Assess whether n_transects is diff btwn site_status + MHW categories
+ntran_sum <- fish_mpa_df |> 
+                  summarise(mean_n_transect = mean(n_transects, na.rm = TRUE),
+                            median_n_transect = median(n_transects, na.rm = TRUE),
+                            .by = c(site_status,MHW_Category))
+```
+
+### Modeling Kelp Forest Species Richness
+
+Now that our predictor variables - site status (reference or MPA) and MHW Category ("Before", "During", "After") - are organized and our response variable - species richness (the number of taxa per site-month) - is calculated, we can move on to our model design. As stated above, our goal is to test the scientific hypothesis that MPA-designated kelp forests in Southern California had better resilience to the 2014-2016 MHW event than unprotected Southern California kelp forests. As such, our two hypotheses are as follows:
+
+Statistical H~0~: Southern California MPA and reference kelp forests experienced the same change in species richness before, during, and after the 2014-2016 MHW in Southern California.
+
+Statistical H~A~: Southern California MPA kelp forests had less change in species richness before, during, and after the 2014-2016 MHW compared to reference Southern California kelp forests.
+
+#### PISCO Data Visualization
+
+As an initial step, we can visualize our processed dataset:
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| code-fold: TRUE
+
+# Create line plot of mean species richness per year and site type, showing SE across site-month measurements
+fish_mpa_df |> 
+  summarise(mean_species_richness_byyr = mean(species_richness, na.rm = TRUE),
+            # Number of site-month counts per mean species richness calculated above
+            sitemonth_count = n(),
+            # Calculate SE for plotting
+            SE_species_richness = sd(species_richness, na.rm = TRUE)/sqrt(sitemonth_count),
+            .by = c(survey_year, site_status)) |> 
+  # Format legend column name in new column
+  mutate(`Site Status` = site_status) |> 
+  # Plot yearly mean species richness, colored by site status
+  ggplot(aes(x = survey_year,
+             y = mean_species_richness_byyr,
+             color = `Site Status`)) +
+    scale_x_continuous(breaks = seq(2011,2019,by = 1)) +
+    # Add rectangle of MHW years
+    annotate("rect", xmin = 2013.5, xmax = 2016.5, ymin = -Inf, ymax = Inf,
+             fill = "tomato3",
+             alpha = 0.2) +
+    # Add SE ribbons surrounding the site_status means
+    geom_ribbon(aes(ymin = mean_species_richness_byyr - SE_species_richness,
+                    ymax = mean_species_richness_byyr + SE_species_richness,
+                    fill = `Site Status`),
+                # Make ribbons mostly transparent
+                alpha = 0.2) +
+    # Add lines for means and increase line width
+    geom_line(linewidth = 1.2) +
+    # Add points to clarify each yearly mean
+    geom_point(size = 2) +
+    # Set plot labels
+    labs(title = "Species Richness per Year Across Sites",
+         x = "Survey Year",
+         y = "Mean Species Richness (per Year)")
+```
+**Figure 3:** Plot showing mean species richness per year across reference and MPA sites. SE from the mean is shown by the ribbon area around each line. The 2014-2016 MHW is represented by the orange-red shaded area. The number of transects measured per year is not represented in this figure, but will be added as a covariate in the model.
+
+Figure 3 displays trends in species richness over survey years, without accounting for sampling effort (number of transects). The 2014-2016 MHW time period is depicted by the shaded orange-red area. From initial exploration of the data, we found that there are on average slightly fewer transects observed during and after the MHW compared to before (~20 transects vs. ~24 transects). As this may contribute to the apparent decline in this figure, we will adjust for the number of transects observed in the model design below.
+
+We can also visually explore species richness per site status and MHW Category: 
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| code-fold: TRUE
+
+# Boxplot plot - MHW_Category vs species richness
+fish_mpa_df |> 
+  mutate(`Site Status` = site_status) |> 
+  ggplot(aes(x = MHW_Category, y = species_richness, fill = `Site Status`)) +
+    geom_boxplot() +
+    labs(x = "MHW Category",
+         y = "Species Richness",
+         title = "Effect of MHW and MPA Status on Species Richness")
+```
+**Figure 4:** Boxplot of 2014-2016 marine heatwave (MHW) category (Before, During, After) and species richness (count per site-month), colored by site status (MPA or reference). Number of transects is not accounted for in this figure.
+
+Looking at Figure 4, there does appear to be a slight decrease in species richness within each site type from "Before" to "During" the MHW and from "During" to "After" the MHW. To statistically assess the pattern, we will fit a generalized linear model (GLM) in the next section.
+
+#### Fit the model
+
+Since species richness is count data, a Poisson model was used to model the effect of MPA status and MHW Category on species richness, while also accounting for number of transects per site-month. The statistical formula for this model is:
+
+$$
+\begin{aligned}
+\text{SpeciesRichness} &\sim \text{Poisson}(\lambda) \\
+\log(\lambda) &= \beta_0 + \beta_1 \text{(MHW = During)} + \beta_2 \text{(MHW = After)} + \beta_3 \text{(Status = MPA)} + \\
+&\quad \beta_4 (\text{(MHW = During)} * \text{(Status = MPA)}) + \\
+&\quad \beta_5 (\text{(MHW = After)} * \text{(Status = MPA)}) + \beta_6 \text{log(n\_transects)}
+\end{aligned}
+$$
+
+In this model, we have two categorical predictors - MHW Category with 3 levels, and Site Status with 2 levels - an interaction term accounting for the effect of each MHW level given site status, and a final covariate term to account for the number of transects per site-month. We can fit this model in R using glm(): 
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+
+# Fit Poisson model: species_richness ~ MHW_Category * site_status + log(n_transects)
+sr_p_mpa_glm <- glm(species_richness ~ MHW_Category * site_status + log(n_transects),
+                    family = poisson(link = "log"), data = fish_mpa_df)
+```
+
+Poisson models assume that the mean of the response variable - species richness - is equal to its variance. To confirm this assumption holds, we can calculate the dispersion statistic with sum(residuals^2) / (n - k):
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| code-fold: FALSE
+
+# Check dispersion statistic - sum(residuals^2) / n - k
+pois_disp_stat = sum(residuals(sr_p_mpa_glm, type = "pearson")^2) /
+                      df.residual(sr_p_mpa_glm)
+```
+
+The resulting dispersion statistic was 0.93. Since this value is not larger than 1, the data is not considered to be overdispersed, and the above Poisson distribution model is appropriate to model this relationship.
+
+::: {.callout-note collapse="true"}
+
+## Interpret the coefficients
+
+```{r}
+#| warning: FALSE
+#| code-fold: TRUE
+
+# Poisson model summary
+summary(sr_p_mpa_glm)
+```
+
+For reference (unprotected) sites before the 2014-2016 MHW, we expect a log species richness of 1.92 for a site-month with a single transect. During the MHW, log species richness at reference sites decreased by 0.039 (p-value = 0.281) compared to before the MHW. After the MHW, log species richness at reference sites significantly decreased by 0.101 (p-value = 0.006) compared to before the MHW.
+
+For MPA sites before the MHW, they had an expected log species richness 0.023 (p-value = 0.476) above reference sites. The two interaction terms define how MPA sites changed differently in log species richness from reference sites between MHW phases: -0.0318 for the change from before to during the MHW (p-value = 0.525), and -0.076 for the change from before to after the MHW (p-value = 0.136). The number of transects measured in each site and MHW category did have a significant effect on model results, with a log change of 0.339 (p-value < 2e-16). This effort coefficient means that doubling the number of transects in a site-month leads to a ~27% increase in species richness (2^0.339 = 1.27). This confirms a likely pattern in transect studies where the number of new species recorded decreases with each additional transect.
+
+**Table 1:** Log-scale coefficients and count-scale values from the model.
+
+| Term | Log Estimate (beta) | SE | exp(beta) | p-value |
+| ---- | ---- | ---- | ---- | ---- |
+| (Intercept) (beta_0) | 1.91455 | 0.10005 | 6.7839142 | < 2e-16 |
+| MHW_CategoryDuring (beta_1) | -0.03900 | 0.03619 | 0.9617485 | 0.28112 |
+| MHW_CategoryAfter (beta_2) | -0.10138 | 0.03703 | 0.9035868 | 0.00618 |
+| site_statusmpa (beta_3) | 0.02322 | 0.03255 | 1.0234959 | 0.47561 |
+| MHW_CategoryDuring:site_statusmpa (beta_4) | -0.03179 | 0.05002 | 0.9687071| 0.52505 |
+| MHW_CategoryAfter:site_statusmpa (beta_5) | -0.07629 | 0.05110 | 0.9265449 | 0.13547 |
+| log(n_transects) (beta_6) | 0.33914 | 0.03024 | 1.4037428 | < 2e-16 |
+
+:::
+
+#### Convert log counts to counts
+
+```{r}
+#| warning: FALSE
+#| code-fold: TRUE
+#| output: FALSE
+
+# Exponentiate to transform back to count-scale
+exp(coef(sr_p_mpa_glm))
+```
+
+Log values can be difficult to interpret, so we can exponentiate them to get back to counts. A reference site "Before" the 2014-2016 MHW with one transect has an expected species richness of 6.78 species. Since the site-month measurements calculated from this PISCO dataset typically use more than one transect, we can visualize a more accurate "baseline" using the median number of transects in the model predictions later on (Figure 5, Table 2). Before the MHW, MPA sites had an expected species richness 1.02 times that of reference sites, ~2% higher (p-value = 0.476).
+
+During the MHW, the species richness of reference sites was multiplied by 0.96 - a 4% decrease compared to before the MHW (p-value = 0.281) - and after the MHW, the species richness of reference sites was multiplied by 0.90 - a significant 10% decrease compared to before the MHW (p-value = 0.006).
+
+The interaction terms in this model describe whether MPA sites changed differently compared to reference sites between MHW phases. From "Before" to "During" the MHW, the change at MPA sites was 0.97 times the change at reference sites (p-value = 0.525). From "Before" to "After" the MHW, the change at MPA sites was 0.93 times the change at reference sites (p-value = 0.136). Neither of these differences was statistically significant. Combining the main effects with the interaction effects, MPA species richness decreased ~7% from "Before" to "During" the MHW (exp(beta_1+beta_4) = 0.93), and decreased ~16% from "Before" to "After" the MHW (exp(beta_2+beta_5) = 0.84).
+
+#### Visualize Model Predictions
+
+In order to get a better picture of this model's results, we can use it to predict species richness for each site status and MHW phase category, given a median sampling effort of 24 transects per site-month, and visualize these predictions over the raw data from earlier.
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| code-fold: FALSE
+
+# Create prediction grid with all possible predictor combos
+# to predict a species richness count for a median number of transects
+sr_mpa_pred_grid <- expand_grid(
+  MHW_Category = factor(c("Before", "During", "After"),
+                        levels = c("Before", "During", "After")),
+  site_status = factor(c("reference","mpa"), levels = c("reference","mpa")),
+  n_transects = median(fish_mpa_df$n_transects)
+)
+```
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| code-fold: FALSE
+
+# Use predictor grid to generate species_richness predictions using Poisson model
+sr_mpa_pred_grid$lambda <- predict(
+  sr_p_mpa_glm,
+  type = 'response',
+  newdata = sr_mpa_pred_grid
+)
+```
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| code-fold: TRUE
+
+# Boxplot plot - MHW_Category vs species richness
+
+sr_mpa_pred_grid$`Site Status` <- sr_mpa_pred_grid$site_status
+
+fish_mpa_df |> 
+  mutate(`Site Status` = site_status) |> 
+  ggplot(aes(x = MHW_Category, y = species_richness, color = `Site Status`)) +
+  # Plot raw data as points
+    geom_point(
+      position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.6),
+      alpha = 0.25,
+      size = 1.8
+    ) +
+    # Plot predictions as larger points
+    geom_point(
+      data = sr_mpa_pred_grid,
+      aes(y = lambda, fill = `Site Status`),
+      position = position_dodge(width = 0.6),
+      size = 3.8,
+      shape = 21,
+      color = "black"
+    ) +
+      labs(x = "MHW Category",
+          y = "Species Richness",
+          title = "Effect of MHW and MPA Status on Species Richness")
+```
+**Figure 5:** Expected model predictions of species richness (per site-month, assuming a median sampling effort of 24 transects) for MPA and reference kelp forests before, during, and after the 2014-2016 MHW presented as larger, outlined points over the raw data for each predictor category.
+
+**Table 2:** Poisson model prediction results (lambdas) for species richness in each MHW phase and site status category. Predictions assume the median sampling effort (number of transects) per site-month (24).
+
+| MHW Category | Site Status | Lambda (Predicted Species Richness) |
+| ------------ | ----------- | ----------------------------------- |
+| Before | reference | 19.93 |
+| Before | mpa | 20.40 |
+| During | reference | 19.17 |
+| During | mpa | 19.01 |
+| After | reference | 18.01 |
+| After | mpa | 17.08 |
+
+With median sampling effort, this Poisson model predicts a species richness count around 20 for both reference and MPA sites "Before" the 2014-2016 MHW, with MPA starting slightly higher (19.93 and 20.40, respectively) (Table 2). For the "During" the MHW period, reference and MPA sites were predicted to each have a species richness close to 19 (19.17 and 19.01). For kelp forest sites "After" the MHW, reference sites were predicted to have a very slightly higher species richness count than MPA sites (18.01 and 17.08). While this pattern indicates a slight decrease in species richness over the MHW phases, especially for MPA sites, the difference between reference and MPA sites is small compared to the spread of the raw data in each site status/MHW phase category, as confirmed by the model results for the interaction terms (Figure 5).
+
+## Discussion
+
+From this analysis, we cannot reject the null hypothesis that site status had no effect on Southern California kelp forest resilience to the 2014-2016 MHW, as measured by species richness per site-month. Notably, both estimated interaction effects are actually in the opposite direction from H~A~. MPA sites displayed slightly larger declines in species richness compared to reference sites, both "During" (7% vs 4%) and "After" (16% vs. 10%) the MHW. While these results were not statistically significant, they do suggest an interesting trend potentially worthy of further exploration. In any case, the data used in this analysis provides no indication that MPA protection status preserved species richness during the MHW. One hypothesis for this result concerns the original policy design of MPAs. They were established to limit fishing pressure on these ecosystems - to preserve biomass and abundance metrics - not ensure high species diversity. Therefore, MPAs might not be the right protection plan to combat ocean warming events related to climate change, since those occur regardless of fishing habits.
+
+It is apparent in these results that both site types did decline in estimated species richness, while holding sampling effort (number of transects observed) constant. This effort itself has a strong, positive relationship with species richness (p-value < 2e-16). Reference sites experienced a 4% drop in species richness from "Before" to "During" this MHW, and a significant 10% drop in species richness from "Before" to "After" this MHW (p-value = 0.006). MPA sites experienced an estimated 7% drop in species richness from "Before" to "During" this MHW, and an estimated 16% decrease in species richness from "Before" to "After" this MHW. This model's interaction terms show they were not significantly different from reference site changes in species richness.
+
+The results found here support the findings of other recent publications investigating whether MPA status helps protect kelp forests from the negative effects of climate change. @smith2023mpa, who also used species richness as a metric for monitoring MHW resilience, came to a similar conclusion that MPA protected status did not help encourage kelp forest fish, invertebrate, and algae community resilience or recovery to MHW. In fact, of the four community types monitored in that study, only one - rocky intertidal - showed that MPA status significantly helped species richness resilience. However, species richness is only one possible metric by which to assess the resilience or recovery of an ecosystem to an event like a MHW. Other groups have used kelp canopy cover measured by satellite to assess kelp forest health throughout potentially traumatic ecosystem events, and have found that MPAs do significantly improve kelp resilience and recovery to MHWs [@ober2025mpa; @ortizvilla2025mpa]. This suggests that the definitions of "resilience" and "recovery" may need to include multiple metrics, such as species richness and kelp canopy cover, in order to more fully depict the effect MPAs and MHWs have on kelp forest marine ecosystems.
+
+The analysis in this blog post is limited in scope to only model the effect of site status and MHW category on species richness, which is used as a surrogate variable for resilience. Ideally, more response variables would be incorporated into the resilience statistic, such as total biomass and kelp canopy cover. Additionally, this model treats each site-month as an independent data point, which is not the case in reality as each site is surveyed at least annually, and surveys are conducted within the same sites. Thus, there is likely some site-level dependence unaccounted for in this model, causing standard errors to be underestimated and p-values to be biased smaller. In the context of these results, this might lessen the significance of the species richness decline seen in reference sites in the "After" MHW Category. A possible fix to address this bias would be a mixed effects model with a site random effect, which can be trialed in future analyses. A final limitation is that this study was restricted to Southern California kelp forest areas. The MPA region likely does impact species richness and other variables informing kelp forest health, as some regions may have different amounts of urban and rural areas, which each come with specific pollution risks that impact marine ecosystem health. 
+
+Going forward, future analyses should aim to model a broader definition of "resilience" and "recovery" defined by species richness alongside some of the other metrics listed above. Assessing data from other regions will be key as well - particularly in the large state of California, where state-level environmental policy decisions like MPAs may need to enact different responses to climate change in northern, central, and southern regions.
+
+![Seal in Kelp Forest](../../images/kelp_seal.jpg)
+**Figure 6:** Photo of a harbor seal in a kelp forest. Photo taken by @cowdell2021harborseal.
+
+MPAs were created to better control the California fishing industry's effect on marine ecosystems, not to combat climate change [@cdfw2022mpa]. More research needs to address whether protection from overfishing alone is sufficient to allow kelp forests and other marine ecosystems to survive harsher climate conditions in a changing future. If additional remediation or protection policies are necessary, we need to define those steps as soon as possible in order to preserve these marine habitats of vital economic, biological, and cultural significance.
+
+## Data
+
+The data used in this analysis can be accessed here:
+
+Mark H. Carr, Jennifer E. Caselle, Daniel P. Malone, Avrey Parsons-Field, & Katelin D. Seeto. (2026). PISCO Kelp Forest Community Surveys. PISCO MN. [doi:10.6085/AA/PISCO_kelpforest.1.11](https://doi.org/10.6085/AA/PISCO_kelpforest.1.11).
+
+## Acknowledgements
+
+[EDS222](https://eds-222-stats-f26.github.io/) - [UCSB MEDS 2027](https://bren.ucsb.edu/masters-programs/master-environmental-data-science)
