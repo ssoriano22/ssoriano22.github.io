@@ -268,7 +268,8 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#statistical-analysis" id="toc-statistical-analysis" class="nav-link active" data-scroll-target="#statistical-analysis">Statistical Analysis</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#statistical-analysis" id="toc-statistical-analysis" class="nav-link" data-scroll-target="#statistical-analysis">Statistical Analysis</a>
   <ul class="collapse">
   <li><a href="#data-loading-processing" id="toc-data-loading-processing" class="nav-link" data-scroll-target="#data-loading-processing">Data Loading &amp; Processing</a></li>
   <li><a href="#modeling-kelp-forest-species-richness" id="toc-modeling-kelp-forest-species-richness" class="nav-link" data-scroll-target="#modeling-kelp-forest-species-richness">Modeling Kelp Forest Species Richness</a></li>
@@ -286,6 +287,8 @@ window.Quarto = {
 
 
 
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Kelp forests play important roles in preserving global biodiversity, performing ocean carbon (CO2) absorption, providing biomass and nursery habitats related to the fishing industry, and protecting coastline communities from erosion effects <span class="citation" data-cites="jansen2023kelp kelpforestalliance2024services">(<a href="#ref-jansen2023kelp" role="doc-biblioref">Jansen 2023</a>; <a href="#ref-kelpforestalliance2024services" role="doc-biblioref">Kelp Forest Alliance 2024</a>)</span>. There is an assumption in some policy and scientific communities that MPAs - originally designed to conserve kelp forest ecosystems and rebuild fishery habitats after overfishing events - also protect these ecological communities from the effects of climate change, like marine heatwave (MHW)-caused damage. Many global communities rely on fishing economies, and if negative effects from MHWs and other climate change-related events are, in fact, being ameliorated by the existence of MPAs, that would be a fantastic side-effect. However, there appears to be disagreement in scientific and policy opinions on whether or not there is evidence that MPAs render any positive effect on California kelp forest communities <span class="citation" data-cites="ober2025mpa ortizvilla2025mpa smith2023mpa">(<a href="#ref-ober2025mpa" role="doc-biblioref">Ober 2025</a>; <a href="#ref-ortizvilla2025mpa" role="doc-biblioref">Ortiz-Villa et al. 2025</a>; <a href="#ref-smith2023mpa" role="doc-biblioref"><span class="nocase">Smith et al.</span> 2023</a>)</span>. If MPAs are not actually having a positive effect on ecosystem resilience to MHWs, this needs to be identified and another type of ecosystem remediation is needed to protect essential kelp forest communities from the effects of climate change.</p>
 <p><img src="../../images/kelpforest2.jpg" class="img-fluid" alt="Kelp Forest Picture"> <strong>Figure 1:</strong> Picture of a kelp forest in the Channel Islands area with a school of blacksmith fish. Photo taken by <span class="citation" data-cites="gabara2023kelp">Gabara (<a href="#ref-gabara2023kelp" role="doc-biblioref">2023</a>)</span>.</p>
 <p>For this analysis, species richness will be used as a surrogate measurement for ecosystem resilience. The directed acyclic diagram (DAG) in Figure 2 maps out the environmental relationships between various factors possibly affecting species richness in kelp forests. In this blog post, two predictors will be used to estimate species richness: 1) water temperature - converted into categories for before, during, and after the 2014-2016 MHW, and 2) MPA status - whether a kelp forest was in an MPA (at least partially protected from fishing activity) or reference area (unprotected). Pollution and pH are not in my dataset, which could introduce bias into my results as both have potentially major effects on species survivability in kelp forests. While some water temperature information was available in the PISCO dataset used in this analysis, MHW categories of before, during, and after were determined and used instead to avoid incorporating seasonal water temperature changes into the model’s predictions.</p>
@@ -318,6 +321,7 @@ window.Quarto = {
 </div>
 </div>
 <p><strong>Figure 2:</strong> DAG displaying the relationships between variables, including MPA status and water temperature, related to species richness in kelp forests.</p>
+</section>
 <section id="statistical-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-analysis">Statistical Analysis</h2>
 <section id="data-loading-processing" class="level3">
