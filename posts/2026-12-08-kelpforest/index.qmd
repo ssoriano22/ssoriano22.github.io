@@ -6,7 +6,7 @@ categories: [Quarto, R, MEDS, Statistical Analysis, California, Kelp Forests, MP
 bibliography: references.bib
 citation:
   url: https://ssoriano22.github.io/posts/2026-12-08-kelpforest/
-image: ../../images/kelpforest.jpeg
+image: ../../images/kelpforest.jpg
 draft: false
 ---
 
