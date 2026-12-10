@@ -413,7 +413,7 @@ The first species we will evaluate are oysters, whose habitat is defined as a te
 #| fig-height: 9
 
 # Use aquaculture_eez_eval() to create map and table
-oyster_results <- aquaculture_eez_eval("Oysters", 11, 30, -70, 0)
+oyster_results <- aquaculture_eez_eval("Oyster", 11, 30, -70, 0)
 # Display map
 oyster_results[[1]]
 ```
