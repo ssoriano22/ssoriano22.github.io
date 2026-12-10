@@ -285,12 +285,7 @@ div.csl-indent {
 <p><strong>Analysis 1:</strong> Visualization of Palisades and Eaton burn scar areas using both true color and false color (SWIR - burn scar highlighting) satellite imagery.</p>
 <p><strong>Analysis 2:</strong> Spatial mapping comparison of EJI socioeconomic census tract-level data - specifically percent racial/ethnic minority and lack of internet access - between the Palisades and Eaton Fires</p>
 <p>Additional information related to this analysis can be found at this <a href="https://github.com/ssoriano22/eds220-hwk4">project GitHub repository</a>, and this <a href="https://github.com/ssoriano22/ssoriano22.github.io">website GitHub repository</a>.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../../images/eaton.jpeg" class="img-fluid figure-img"></p>
-<figcaption>Eaton Fire</figcaption>
-</figure>
-</div>
+<p><img src="../../images/eaton.jpeg" class="img-fluid"></p>
 <p>Figure 1: Photo from the Eaton Fire <span class="citation" data-cites="toohey2025eatonalta">(<a href="#ref-toohey2025eatonalta" role="doc-biblioref">Toohey et al. 2025</a>)</span>.</p>
 </section>
 <section id="highlights" class="level2">
@@ -883,11 +878,11 @@ Data variables:
       dtype='float64', name='x', length=2742))</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-643afc36-26bc-457d-8156-33977eb52479" class="xr-section-summary-in" type="checkbox" disabled=""><label for="section-643afc36-26bc-457d-8156-33977eb52479" class="xr-section-summary" title="Expand/collapse section">Attributes: <span>(0)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><dl class="xr-attrs"></dl></div></li></ul></div></div>
 </div>
 </div>
-<p>The landsat dataset has two dimensions - y with a size of 1418 and x with a size of 2742 - and three coordinates - y and x, which reference spatial location, and time. The landsat dataset variables correspond to the bands measured by the Landsat 8 satellite - red, green, blue, nir08 (near infrared), swir22 (short wavelength infrared) - and a metadata spatial_ref variable. This spatial_ref variable contains metadata describing this dataset. The projected 2D CRS used is noted to be EPSG:32611 in the WKT above, and the units for projected 2D crs are expected to be meters.</p>
+<p>The <code>landsat</code> dataset has two dimensions - y with a size of 1418 and x with a size of 2742 - and three coordinates - y and x, which reference spatial location, and time. The <code>landsat</code> dataset variables correspond to the bands measured by the Landsat 8 satellite - red, green, blue, nir08 (near infrared), swir22 (short wavelength infrared) - and a metadata spatial_ref variable. This spatial_ref variable contains metadata describing this dataset. The projected 2D CRS used is noted to be EPSG:32611 in the WKT above, and the units for projected 2D crs are expected to be meters.</p>
 </section>
 <section id="step-4-restoring-geospatial-information-to-landsat-data" class="level2">
 <h2 class="anchored" data-anchor-id="step-4-restoring-geospatial-information-to-landsat-data">Step 4: Restoring geospatial information to Landsat data</h2>
-<p>Initially, the crs of the loaded Landsat data was checked:</p>
+<p>Initially, the CRS of the loaded Landsat data was checked:</p>
 <div id="636dc653" class="cell" data-execution_count="270">
 <details class="code-fold">
 <summary>CRS Info</summary>
@@ -898,7 +893,7 @@ Data variables:
 <pre><code>Landsat Dataset CRS: None</code></pre>
 </div>
 </div>
-<p>Trying to display the rio.crs attribute returns <code>None</code>, suggesting that the landsat dataset is not currently a geospatial object since it has no assigned CRS. Geospatial data is currently written in the WKT in the spatial_ref variable of the landsat dataset. This CRS WKT is displayed below:</p>
+<p>Trying to display the rio.crs attribute returns <code>None</code>, suggesting that the <code>landsat</code> dataset is not currently a geospatial object since it has no assigned CRS. Geospatial data is currently written in the WKT in the spatial_ref variable of the landsat dataset. This CRS WKT is displayed below:</p>
 <div id="bb94d44a" class="cell" data-execution_count="271">
 <details class="code-fold">
 <summary>CRS WKT</summary>
@@ -1754,7 +1749,7 @@ Data variables:
 </section>
 <section id="step-6-false-color-image---landsat" class="level2">
 <h2 class="anchored" data-anchor-id="step-6-false-color-image---landsat">Step 6: False Color Image - Landsat</h2>
-<p>To create a false color version of the true color Landsat image above, the Landsat SWIR, NIR, and red bands are assigned to the red, green, and blue channels, respectively:</p>
+<p>While true color satellite images can be useful, to better visualize and differentiate certain land types we can utilize false color images that assign different bands to the RGB channels. For example, burned ground reflects the SWIR wavelength strongly. When the SWIR band is combined with the NIR band - which detects vegetation - and the red band - which detects buildings in developed areas - we can create a stronger visual contrast between our burned areas of interest and surrounding land types in the LA area. To create a false color version of the true color Landsat image above, the Landsat SWIR, NIR, and red bands are assigned to the red, green, and blue channels, respectively:</p>
 <div id="204fd624" class="cell" data-execution_count="278">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate false color image using "swir22","nir08","red" bands/variables</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>landsat_fill[[<span class="st">"swir22"</span>,<span class="st">"nir08"</span>,<span class="st">"red"</span>]].to_dataarray().plot.imshow(robust <span class="op">=</span> <span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
