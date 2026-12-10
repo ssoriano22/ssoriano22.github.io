@@ -22,22 +22,23 @@ Of course, bivalve aquaculture can only reach its full potential if farms are es
 
 Answering this question has been a major focus of aquaculture research in recent years, since so many factors are involved when making this judgement. One study comprehensively incorporated environmental, socioeconomic, and human health concerns into a Restorative Aquaculture Opportunity Index (RAOI), which the authors used to determine high opportunity marine ecoregions (HOMEs) for bivalve and seaweed aquaculture across Europe, North and South America, Asia, and Oceania [@theuerkauf2019spatial]. Essentially, this index indicated areas where aquaculture would have the most environmental and socioeconomic benefits, while having the lowest risk to human health. Tools like this index help governments and international organizations direct their efforts towards new farms that are most likely to succeed - thereby simultaneously supporting coastal communities and helping to maintain native marine ecosystems.
 
-On a more basic level than an index like RAOI is a simpler question - can a species physically survive and grow in a selected location? Having grown up on the US West Coast, I was curious about the potential for bivalve aquaculture expansion along my native coastline at this basic level. In this post, I chose two bivalves with available habitat information - oysters and Iceland scallops (_Chlamys islandica_) - and determined which U.S. West Coast Exclusive Economic Zones (EEZs) contain the most suitable habitat for aquaculture of each species. The U.S. EEZ defines the boundaries of the offshore area where the U.S. has legal control over natural resources within that space [@noaa2026eez]. On the U.S. West Coast, the legal U.S. EEZ area is often broken into subregions - CA-S, CA-C, CA-N, OR, and WA [@flanders2026regions]. Here, "suitable" is defined by two biophysical requirements: sea surface temperature in degrees C (SST) and water depth in meters. Following this definition, I will clarify that this analysis is an initial screen for where bivalve farms _could_ biologically go, not necessarily accounting for all the variables noted earlier informing where they _should_ go.
+On a more basic level than an index like RAOI is a simpler question - can a species physically survive and grow in a selected location? Having grown up on the U.S. West Coast, I was curious about the potential for bivalve aquaculture expansion along my native coastline at this basic level. In this post, I chose two bivalves with available habitat information - oysters and Iceland scallops (_Chlamys islandica_) - and determined which U.S. West Coast Exclusive Economic Zones (EEZs) contain the most suitable habitat for aquaculture of each species. The U.S. EEZ defines the boundaries of the offshore area where the U.S. has legal control over natural resources within that space [@noaa2026eez]. On the U.S. West Coast, the legal U.S. EEZ area is often broken into subregions - CA-S, CA-C, CA-N, OR, and WA [@flanders2026regions]. Here, "suitable" is defined by two biophysical requirements: sea surface temperature in degrees C (SST) and water depth in meters. Following this definition, I will clarify that this analysis is an initial screen for where bivalve farms _could_ biologically go, not necessarily accounting for all the variables noted earlier informing where they _should_ go.
 
 ![Oysters & Scallops](../../images/fig1.png)
 Figure 1: Pictures of oyster (top) and scallop (bottom) aquaculture [@bostwick2023cages; @umaine2025scallop].
 
-The below project analysis was completed in R - the following sections contain the code used to clean and process the data used here to determine and map the best US West Coast EEZs for potential oyster and Iceland scallop aquaculture development [@flanders2026regions; @gebco2022bath; @noaa2018sst; @palomares2026scallopdata].
+The below project analysis was completed in R - the following sections contain the code used to clean and process the data used here to determine and map the best U.S. West Coast EEZs for potential oyster and Iceland scallop aquaculture development [@flanders2026regions; @gebco2022bath; @noaa2018sst; @palomares2026scallopdata].
 
 # Data Analysis
 
 ## Setup
 
 First, we need to load the necessary R packages for this analysis and set up the function for most of our analysis. The function - aquaculture_eez_eval() - takes as input a species name, its minimum and maximum habitat SST, and its minimum and maximum habitat depth, and consists of 4 main steps:
-    1. Identify suitable locations: Find raster pixels that meet the species SST and depth habitat requirements.
-    2. Determine most suitable EEZ: Define EEZ areas and determine which area contains the most suitable pixels for that species.
-    3. Generate figure: Create choropleth map of most suitable aquaculture U.S. West Coast EEZs for that species.
-    4. Generate table: Create table of most suitable EEZ results for that species showing total suitable area in each EEZ.
+
+1. Identify suitable locations: Find raster pixels that meet the species SST and depth habitat requirements.
+2. Determine most suitable EEZ: Define EEZ areas and determine which area contains the most suitable pixels for that species.
+3. Generate figure: Create choropleth map of most suitable aquaculture U.S. West Coast EEZs for that species.
+4. Generate table: Create table of most suitable EEZ results for that species showing total suitable area in each EEZ.
 
 ```{r}
 #| message: false
@@ -69,9 +70,9 @@ set_theme(theme_bw())
 
 #' FUNCTION - aquaculture_eez_eval()
 #' 
-#' This function generates a map and table showing the US West Coast Exclusive Economic
+#' This function generates a map and table showing the U.S. West Coast Exclusive Economic
 #' Zones (EEZ) colored and ordered, respectively, by the amount of area "suitable" for 
-#' marine aquaculture in each zone (km^2) for a single species. "Suitability" is defined 
+#' marine aquaculture in each zone (km²) for a single species. "Suitability" is defined 
 #' by Sea Surface Temperature (SST) (degC) and water depth (m).
 #' 
 #' @param species (Character) Species name
@@ -138,19 +139,19 @@ aquaculture_eez_eval <- function(species, min_sst, max_sst, min_depth, max_depth
     }
 
     # Grid cell area needs to be determined since crs is EPSG:4326 (units = deg, not km)
-    # Note: m^2 is default unit for cellSize()
+    # Note: m² is default unit for cellSize()
     habclass_cellarea <- cellSize(habitat_class, unit = "km")
 
     # Multiply each cell in habitat_class by the cellSize areas
     # Note: Because unsuitable = 0, unsuitable cells area will = 0
-    # Note: Only suitable cells (1) will keep the size value (km^2)
+    # Note: Only suitable cells (1) will keep the size value (km²)
     habitat_class_area <- habitat_class * habclass_cellarea
 
     # Rename to add units
     names(habitat_class_area) <- "Suitable_Habitat_km2"
 
     # Calculate sum of suitable area in each EEZ using zonal operation
-    # habitat_class_area = raster where every suitable pixel represents size in km^2
+    # habitat_class_area = raster where every suitable pixel represents size in km²
     # eez_raster = raster version of EEZ vector (EEZ regions)
     eez_priority <- zonal(habitat_class_area, eez_raster, fun = "sum", na.rm = TRUE)
 
@@ -180,7 +181,7 @@ aquaculture_eez_eval <- function(species, min_sst, max_sst, min_depth, max_depth
                 # Define color palette for 'aquaculture suitability' fill
                 fill.scale = tm_scale_continuous(values = color_palette),
                 # Re-label fill legend and adjust position
-                fill.legend = tm_legend(title = "Suitable Area (km^2)",
+                fill.legend = tm_legend(title = "Suitable Area (km²)",
                                         position = tm_pos_out("right","center"))) +
     # Add region key as text inside each EEZ polygon
     tm_text(text = "rgn_key",
@@ -192,7 +193,7 @@ aquaculture_eez_eval <- function(species, min_sst, max_sst, min_depth, max_depth
     # Adjust pdf figure sizing - turn off autoscale
     tm_options(component.autoscale = FALSE) +
     # Add figure title
-    tm_title(paste("US West Coast EEZs:\nMost Suitable Area for",
+    tm_title(paste("U.S. West Coast EEZs:\nMost Suitable Area for",
                     species,"Aquaculture"),
                 size = 1.8,
                 frame = TRUE) +
@@ -210,7 +211,7 @@ aquaculture_eez_eval <- function(species, min_sst, max_sst, min_depth, max_depth
 
     # 4. GENERATE TABLE
 
-    # Make sorted table of prioritzed EEZs for this species
+    # Make sorted table of prioritized EEZs for this species
     priority_table <- eez_mapv |> 
     select(rgn, rgn_key, Suitable_Habitat_km2) |> 
     st_drop_geometry()
@@ -222,7 +223,7 @@ aquaculture_eez_eval <- function(species, min_sst, max_sst, min_depth, max_depth
 
 ## Data Loading & Processing
 
-Next, we can load in the data required to run this analysis. All files were provided in a zip file from the EDS223 course instructor (see Data Sources section). The U.S West Coast EEZ subregion boundaries are defined in a shapefile containing polygon vector geometries downloaded from the link in the @flanders2026regions citation. This file will be loaded using the sf package used for vector-type data. The remaining files are raster-type data, and will thus be loaded using the terra package. The first of these rasters contains bathymetry (ocean depth in meters (m)) data retrieved from @gebco2022bath. The other five raster files used in this analysis are from @noaa2018sst, and contain SST data in Kelvin (K)from 2008 to 2012 (one file per year). These SST rasters have identical CRS, resolution, and extent, and will be stacked to form a single raster with five layers.
+Next, we can load in the data required to run this analysis. All files were provided in a zip file from the EDS223 course instructor (see Data Sources section). The U.S. West Coast EEZ subregion boundaries are defined in a shapefile containing polygon vector geometries downloaded from the link in the @flanders2026regions citation. This file will be loaded using the sf package used for vector-type data. The remaining files are raster-type data, and will thus be loaded using the terra package. The first of these rasters contains bathymetry (ocean depth in meters (m)) data retrieved from @gebco2022bath. The other five raster files used in this analysis are from @noaa2018sst, and contain SST data in Kelvin (K) from 2008 to 2012 (one file per year). These SST rasters have identical CRS, resolution, and extent, and will be stacked to form a single raster with five layers.
 
 ```{r}
 #| warning: false
@@ -289,7 +290,7 @@ The raster resolution and extents are slightly different - we will address that 
 #| code-summary: "Fix CRS Code"
 
 # All CRS match, but EPSG code is missing from sst_stack WKT.
-# Assign ESPG:4326 code to sst_stack WKT to avoid errors
+# Assign EPSG:4326 code to sst_stack WKT to avoid errors
 crs(sst_stack) <- "EPSG:4326"
 ```
 
@@ -302,7 +303,7 @@ For this analysis, we will use the average SST over 2008-2012 to determine wheth
 #| code-fold: true
 #| code-summary: "Average SST Raster Layers"
 
-# Create raster with 1-layer of mean SST degC from 5-layer raster
+# Create raster with 1-layer of mean SST from 5-layer raster
 sst_mean <- app(sst_stack, fun = "mean", na.rm = TRUE)
 names(sst_mean) <- "Mean_SST"
 
@@ -404,7 +405,7 @@ With our ocean data raster fully assembled, we are now able to use our aquacultu
 
 ## Species: Oysters
 
-The first species we will evaluate are oysters, whose habitat is defined as a temperature range of 11-15 degC and a depth range of 0-70 m [@adams2026eds223]. To run this evaluation, we can plug in the name of the species and these temperature and depth values to our aquaculture_eez_eval() function. The choropleth map produced is accessed as the first item returned in the function result (Figure 2), and the table listing EEZs in order of most suitable area (km^2^) is the second item (Table 1).
+The first species we will evaluate are oysters, whose habitat is defined as a temperature range of 11-30 degC and a depth range of 0-70 m [@adams2026eds223]. To run this evaluation, we can plug in the name of the species and these temperature and depth values to our aquaculture_eez_eval() function. The choropleth map produced is accessed as the first item returned in the function result (Figure 2), and the table listing EEZs in order of most suitable area (km^2^) is the second item (Table 1).
 
 ```{r}
 #| warning: false
@@ -419,19 +420,19 @@ oyster_results <- aquaculture_eez_eval("Oysters", 11, 30, -70, 0)
 # Display map
 oyster_results[[1]]
 ```
-Figure 2: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for oysters aquaculture. Suitable area for oysters aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.
+Figure 2: Map of the U.S. West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for oyster aquaculture. Suitable area for oyster aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m.
 
 ```{r}
 #| message: false
 #| warning: false
 #| code-fold: true
 #| code-summary: "Oyster EEZ Table"
-#| tbl-cap: "Table 1: Total suitable area (km^2^) for oyster aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for oyster aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m."
+#| tbl-cap: "Table 1: Total suitable area (km²) for oyster aquaculture in each U.S. West Coast Exclusive Economic Zone (EEZ). Suitable area for oyster aquaculture is defined by areas meeting both the temperature requirement of 11 to 30 degrees C, and the depth requirement of 0 to 70 m."
 
     # Make table for this species using kable
     knitr::kable(oyster_results[[2]],
         digits = 2,
-        col.names = c("EEZ Region", "Region Key", "Total Suitable Habitat (km^2)"),
+        col.names = c("EEZ Region", "Region Key", "Total Suitable Habitat (km²)"),
         caption = "U.S. West Coast EEZs Ranked by Most Suitable Habitat Area - Oysters")
 ```
 
@@ -453,31 +454,31 @@ scallop_results <- aquaculture_eez_eval("Iceland Scallop", 0, 15, -250, -4)
 # Display map
 scallop_results[[1]]
 ```
-Figure 3: Map of the US West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for Iceland scallop (_Chlamys islandica_) marine aquaculture. Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m.
+Figure 3: Map of the U.S. West Coast Exclusive Economic Zones (EEZ), colored by amount of suitable area (km^2^) for Iceland scallop (_Chlamys islandica_) marine aquaculture. Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m.
 
 ```{r}
 #| message: false
 #| warning: false
 #| code-fold: true
 #| code-summary: "Scallop EEZ Table"
-#| tbl-cap: "Table 2: Total suitable area (km^2^) for Iceland scallop marine aquaculture in each US West Coast Exclusive Economic Zone (EEZ). Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m."
+#| tbl-cap: "Table 2: Total suitable area (km²) for Iceland scallop marine aquaculture in each U.S. West Coast Exclusive Economic Zone (EEZ). Suitable area for Iceland scallop marine aquaculture is defined by areas meeting both the temperature requirement of 0 to 15 degrees C, and the depth requirement of 4 to 250 m."
 
     # Make table for this species using kable
     knitr::kable(scallop_results[[2]],
         digits = 2,
-        col.names = c("EEZ Region", "Region Key", "Total Suitable Habitat (km^2)"),
+        col.names = c("EEZ Region", "Region Key", "Total Suitable Habitat (km²)"),
         caption = "U.S. West Coast EEZs Ranked by Most Suitable Habitat Area - Iceland Scallops")
 ```
 
 # Results: Pearls of Wisdom
 
-So based on this analysis, where along the US West Coast does bivalve aquaculture have the most biological potential? The answer very much depends on the species. Oyster habitat area was most prevalent in the Central California EEZ (CA-C) with 4373.56 km^2^, followed by the Southern California EEZ (CA-S) and Washington EEZ (WA) at 3329.90 and 3091.52 km^2^, respectively (Figure 2, Table 1). The remaining EEZs contained far less habitable area for oysters, with Oregon EEZ (OR) at 1395.73 km^2^, and Northern California EEZ (CA-N) even lower at 323.91 km^2^. Iceland scallops showed a more northern pattern reflecting their preference for cooler water (up to 15 degrees C), with OR and WA containing the most suitable area at 17614.63 and 17300.07 km^2^, respectively (Figure 3, Table 2). Iceland scallop habitat area generally decreased in the more southern EEZs - dropping to nearly half in CA-C at 9682.72 km^2^ and CA-N at 8420.54 km^2^, and to about a quarter in CA-S at only 4208.66 km^2^. The wider acceptable depth range of the Iceland scallop - 4 to 250 m - also explains why more suitable area was found for these scallops across almost all EEZs compared to oysters, which prefer a 0 to 70 m depth range [@palomares2026scallopdata]. 
+So based on this analysis, where along the U.S. West Coast does bivalve aquaculture have the most biological potential? The answer very much depends on the species. Oyster habitat area was most prevalent in the Central California EEZ (CA-C) with 4373.56 km^2^, followed by the Southern California EEZ (CA-S) and Washington EEZ (WA) at 3329.90 and 3091.52 km^2^, respectively (Figure 2, Table 1). The remaining EEZs contained far less habitable area for oysters, with Oregon EEZ (OR) at 1395.73 km^2^, and Northern California EEZ (CA-N) even lower at 323.91 km^2^. Iceland scallops showed a more northern pattern reflecting their preference for cooler water (up to 15 degrees C), with OR and WA containing the most suitable area at 17614.63 and 17300.07 km^2^, respectively (Figure 3, Table 2). Iceland scallop habitat area generally decreased in the more southern EEZs - dropping to nearly half in CA-C at 9682.72 km^2^ and CA-N at 8420.54 km^2^, and to about a quarter in CA-S at only 4208.66 km^2^. The wider acceptable depth range of the Iceland scallop - 4 to 250 m - also explains why more suitable area was found for these scallops across almost all EEZs compared to oysters, which prefer a 0 to 70 m depth range [@palomares2026scallopdata]. 
 
 There wasn't a single EEZ that won out in terms of habitable area for both species. CA-C came in first for the most potential oyster area and third for potential Iceland scallop area, and therefore was the highest ranking contender if only one EEZ needed to be selected for both bivalve species. However, WA contained the most suitable area across both species, totaling almost 20,400 km^2^ of combined habitat space - though, notably, mostly scallop area. Choosing between CA-C and WA based on habitat suitability as defined here would depend on whether the decision-maker favored supporting one species well, or both species as well as possible.
 
-It is important to clarify once again that these results are solely based on two biophysical measurements - water temperature and depth. Other likely biological and socioeconomic factors that indices like RAOI incorporate, such as water and nutrient pollution and economic need, are not accounted for here. Their inclusion in this analysis would likely affect the above conclusions, as rural vs. urban environment types would also affect habitat suitability for aquaculture through different categories of pollution and uses of coastal space. It should also be noted that the sub-arctic Iceland scallop was chosen as a representative scallop species due to the availability of habitat data - choosing a species better suited to the more temperate western US coast in the future would improve the realism of this analysis's conclusions.
+It is important to clarify once again that these results are solely based on two biophysical measurements - water temperature and depth. Other likely biological and socioeconomic factors that indices like RAOI incorporate, such as water and nutrient pollution and economic need, are not accounted for here. Their inclusion in this analysis would likely affect the above conclusions, as rural vs. urban environment types would also affect habitat suitability for aquaculture through different categories of pollution and uses of coastal space. It should also be noted that the sub-arctic Iceland scallop was chosen as a representative scallop species due to the availability of habitat data - choosing a species better suited to the more temperate western U.S. coast in the future would improve the realism of this analysis's conclusions.
 
-Despite the above limitations, these results suggest that the US West Coast has thousands of square kilometers of habitat biophysically suitable for aquaculture of two bivalves - oysters and Iceland scallops. With the addition of relevant socioeconomic and human health data, a similar workflow to the one described in this post could help focus organizational efforts to the best locations for expanding bivalve aquaculture - enabling communities to improve their food security and economic prospects while contributing to the preservation of their local coastal ecosystems.
+Despite the above limitations, these results suggest that the U.S. West Coast has thousands of square kilometers of habitat biophysically suitable for aquaculture of two bivalves - oysters and Iceland scallops. With the addition of relevant socioeconomic and human health data, a similar workflow to the one described in this post could help focus organizational efforts to the best locations for expanding bivalve aquaculture - enabling communities to improve their food security and economic prospects while contributing to the preservation of their local coastal ecosystems.
 
 
 # Data Sources
