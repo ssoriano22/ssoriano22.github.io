@@ -5,3 +5,5 @@
 posts/2026-12-02-aquaculture/data
 # Add data to gitignore
 posts/2026-12-02-fires/data
+# Add .DS_Store to gitignore
+.DS_Store
