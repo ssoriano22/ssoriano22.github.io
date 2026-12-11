@@ -1,5 +1,5 @@
 ---
-title: "Sophia Soriano"
+title: "About"
 image: images/SophiaSoriano_headshot.png
 toc: false
 about: 
