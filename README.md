@@ -26,23 +26,35 @@ The below directory tree maps out the layout of this repository:
 │   ├── search.json
 │   └── site_libs
 ├── images
+│   ├── cod.png
+│   ├── codmap.jpg
+│   ├── codswim.jpg
+│   ├── eaton.jpeg
 │   ├── fig1.png
 │   ├── IMG_5800 2.jpeg
+│   ├── kelp_seal.jpg
+│   ├── kelpforest.jpg
+│   ├── kelpforest2.jpg
 │   ├── ocean.jpeg
 │   ├── oyster_aquaculture.png
 │   ├── oysters_2.jpg
+│   ├── palisadesfire.jpeg
 │   ├── Scallops.jpg
 │   └── SophiaSoriano_headshot.png
 ├── index.qmd
 ├── posts
 │   ├── _metadata.yml
 │   ├── 2026-11-04-test-blog
-│   └── 2026-12-02-aquaculture
+│   ├── 2026-11-11-codcollapse
+│   ├── 2026-12-02-aquaculture
+│   ├── 2026-12-02-fires
+│   └── 2026-12-08-kelpforest
 ├── posts.qmd
 ├── README.md
 ├── resources_files
 │   └── mediabag 2
 ├── resources.qmd
+├── .gitignore
 └── styles.scss
 ```
 
